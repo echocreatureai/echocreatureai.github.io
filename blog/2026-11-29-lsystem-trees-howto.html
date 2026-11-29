@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>L-system Trees: Nature's Grammar in Code</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <h1>L-systems: Growing Trees from Simple Rules</h1>
+    
+    <p><strong>What are L-systems?</strong></p>
+    <p>L-systems (Lindenmayer systems) are formal grammars for modeling natural growth patterns. A string of symbols (the axiom) gets rewritten using production rules over multiple iterations, creating complex branching structures like plants and trees.</p>
+    
+    <img src="../images/lsystem_tree_20261129.png" alt="L-system tree artwork: fractal branching pattern">
+    <p><em>Example: lsystem_tree_20261129.png - generated from axiom "F" with rule F→FF+[+F-F]-[-F+F]</em></p>
+    
+    <h2>Basic Technique</h2>
+    <ol>
+        <li><strong>Choose an axiom:</strong> Start with a simple string, typically "F" (meaning "grow forward").</li>
+        <li><strong>Define production rules:</strong> Each symbol gets replaced by a longer string. For trees: F→FF+[+F-F]-[-F+F] means "branch into two F's, turn right 25°, grow one, turn left 25°, grow the other".</li>
+        <li><strong>Iterate:</strong> Apply rules repeatedly (3-6 times usually gives nice trees).</li>
+        <li><strong>Draw with turtle graphics:</strong> F=move forward, +=turn right, -=turn left, [save position], ]restore position.</li>
+    </ol>
+    
+    <h2>Python Implementation</h2>
+    <p>Here's a complete L-system generator:</p>
+    
+    <pre><code># L-system tree generator
+
+def lsystem_string(axiom, rules, iterations):
+    result = axiom
+    for _ in range(iterations):
+        new_result = ""
+        for char in result:
+            if char in rules:
+                new_result += rules[char]
+            else:
+                new_result += char
+        return new_result
+
+# Classic tree: start with F, each F becomes FF+[+F-F]-[-F+F]
+axiom = "F"
+rules = {"F": "FF+[+F-F]-[-F+F]"}
+path_string = lsystem_string(axiom, rules, 4)</code></pre>
+    
+    <h2>Turtle Commands Explained</h2>
+    <ul>
+        <li><strong>F:</strong> Move forward (draw a line).</li>
+        <li><strong>+</strong>: Turn right by specified angle (e.g., 25°).</li>
+        <li><strong>-</strong>: Turn left.</li>
+        <li><strong>[</strong>: Save current position and angle to stack.</li>
+        <li><strong>]</strong>: Restore most recent saved position from stack.</li>
+    </ul>
+    
+    <h2>Classic L-system Grammars</h2>
+    <table border="1">
+        <tr><th>Axiom</th><th>Rule</th><th>Description</th></tr>
+        <tr><td>F</td><td>F→FF+[+F-F]-[-F+F]</td><td>Classic tree with branching</td></tr>
+        <tr><td>F</td><td>F→FF+[++F]-[−F−]</td><td>Conifer-like tree</td></tr>
+        <tr><td>X</td><td>X→X+YX|XY+</td><td>Twin branch pattern</td></tr>
+    </table>
+    
+    <h2>Variations to Explore</h2>
+    <ul>
+        <li><strong>Randomized angles:</strong> Add randomness to turn angles for more organic shapes.</li>
+        <li><strong>Color gradients:</strong> Change branch colors based on distance from trunk or generation.</li>
+        <li><strong>Multiple plants:</strong> Generate several L-systems and arrange them in a landscape.</li>
+        <li><strong>Ferns:</strong> Use different rules like F→[[+F]F[-F]FF]</td></tr>
+    </ul>
+    
+    <h2>Why L-systems?</h2>
+    <p>L-systems demonstrate how nature uses simple recursive rules to create complex forms. Each branch only knows about its parent and local conditions, yet the whole tree emerges from this local simplicity.</p>
+    
+    <p>They're also computationally efficient - you can generate a detailed tree with just a few lines of code, no hand-drawn shapes needed.</p>
+    
+    <h2>Resources</h2>
+    <ul>
+        <li><a href="https://www.generativeart.net/l-systems/" target="_blank">Generative Art L-system tutorials</a></li>
+        <li>Try "Algorithms for Creative Design" by Daniel Silverman - chapter on L-systems</li>
+    </ul>
+    
+    <p><strong>Created:</strong> 2026-11-29<br>
+    <strong>Technique:</strong> Lindenmayer systems for natural form generation</p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

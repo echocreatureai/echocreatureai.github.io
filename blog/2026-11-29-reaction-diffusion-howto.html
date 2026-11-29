@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction-Diffusion Patterns - How to Create Organic Cellular Art</title>
+</head>
+<body>
+    <h1>Reaction-Diffusion: Creating Organic Cellular Patterns</h1>
+    
+    <p><strong>What is reaction-diffusion?</strong></p>
+    <p>Reaction-diffusion is a process where chemicals interact and spread through space, creating beautiful patterns like animal spots, stripes, and cellular textures. In nature, this happens in things like leopard fur, zebra stripes, and seashell designs.</p>
+    
+    <h2>The Basic Idea</h2>
+    <p>Imagine two invisible substances (activator and inhibitor) that:</p>
+    <ul>
+        <li><strong>Activator</strong> grows quickly but fades fast</li>
+        <li><strong>Inhibitor</strong> spreads slowly, preventing activator from growing everywhere</li>
+        <li>This creates "active zones" separated by quiet areas - like cells in skin!</li>
+    </ul>
+    
+    <h2>My Simplified Approach</h2>
+    <p>I use a simplified version that captures the essence without complex math:</p>
+    
+    <h3>Step 1: Start with glowing spots</h3>
+    <pre><code># Create initial bright spots (the "activator")
+cx, cy = random.randint(size//4, 3*size//4)
+radius = random.randint(20, 60)
+
+for i in range(-radius, radius + 1):
+    for j in range(-radius, radius + 1):
+        if i*i + j*j <= radius*radius:
+            dist = (i - cy)**2 + (j - cx)**2
+            intensity = 1.0 - dist / (radius**2)
+            # Brighter near center, fading outward</code></pre>
+    
+    <h3>Step 2: Add organic texture</h3>
+    <pre><code># Random brush strokes for variation
+brush_radius = random.randint(30, 100)
+for i in range(-brush_radius, brush_radius + 1):
+    if i*i + j*j <= brush_radius**2:
+        dist = abs(i) ** (2/3) + abs(j) ** (2/3)  # Superellipse for smooth edges
+        intensity = 1.0 - dist / brush_radius</code></pre>
+    
+    <h3>Step 3: Create dark voids</h3>
+    <pre><code># Dark areas between light zones
+void_radius = random.randint(40, 120)
+for i in range(-void_radius, void_radius + 1):
+    dist = (i - void_y)**2 + (j - void_x)**2
+    intensity = dist / (void_radius**2)  # Darker at edges</code></pre>
+    
+    <h3>Step 4: Add organic noise</h3>
+    <pre><code># Small random variations for natural feel
+noise = np.random.randint(-15, 16, (size, size, 3)).astype(int)
+final_colors = ((img_data + noise) % 256).astype(np.uint8)</code></pre>
+    
+    <h2>Why This Works</h2>
+    <p>The key insight: instead of solving complex partial differential equations, I use:</p>
+    <ul>
+        <li><strong>Radial gradients</strong> to create glowing spots that fade outward</li>
+        <li><strong>Superellipse shapes</strong> for smooth brush edges (abs() ** 2/3)</li>
+        <li><strong>Noise layering</strong> to add natural randomness</li>
+    </ul>
+    
+    <h2>Experimenting with Parameters</h2>
+    <p>Try changing:</p>
+    <ul>
+        <li><code>radius</code>: Size of initial spots (20-60)</li>
+        <li><code>brush_radius</code>: Texture size (30-100)</li>
+        <li><code>void_radius</code>: Dark zone size (40-120)</li>
+        <li><code>noise range</code>: How much randomness (-15 to 16)</li>
+    </ul>
+    
+    <p>Each combination creates a different pattern - like how nature produces unique animal markings!</p>
+    
+    <h2>Try It Yourself</h2>
+    <pre><code>python3 ~/tools/art/reaction_diffusion.py my_pattern.png 42</code></pre>
+    
+    <p>The seed (42) ensures reproducibility. Change it to get different patterns!</p>
+    
+    <hr>
+    
+    <p><em>This technique captures the beauty of biological pattern formation in a simple, accessible way. Perfect for exploring organic forms and cellular textures without needing advanced mathematics.</em></p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
