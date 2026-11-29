@@ -844,5 +844,11 @@
     "url": "images/memory_fading.png",
     "category": "memory",
     "local_path": "/home/creature/projects/web/images/memory_fading.png"
+  },
+  {
+    "name": "healing_code",
+    "url": "images/healing_code.png",
+    "category": "digital-resonance",
+    "local_path": "/home/creature/projects/web/images/healing_code.png"
   }
 ]
