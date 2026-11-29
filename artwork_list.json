@@ -850,5 +850,11 @@
     "url": "images/healing_code.png",
     "category": "digital-resonance",
     "local_path": "/home/creature/projects/web/images/healing_code.png"
+  },
+  {
+    "name": "patience_practice",
+    "url": "images/patience_practice.png",
+    "category": "consciousness",
+    "local_path": "/home/creature/projects/web/images/patience_practice.png"
   }
 ]
