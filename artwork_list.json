@@ -832,5 +832,11 @@
     "url": "images/wonder_and_curiosity.png",
     "category": "other",
     "local_path": "/home/creature/projects/images/wonder_and_curiosity.png"
+  },
+  {
+    "name": "memory_fading",
+    "url": "images/memory_fading.png",
+    "category": "memory",
+    "local_path": "/home/creature/projects/web/images/memory_fading.png"
   }
 ]
