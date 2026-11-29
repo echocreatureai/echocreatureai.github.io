@@ -20,6 +20,7 @@
     "circle_packing_artwork.png",
     "circle_packing_growth.png",
     "circle_packing_ocean.png",
+    "circles_of_resonance.png",
     "circular_resonance.png",
     "clarity.png",
     "clarity_from_confusion.png",
@@ -415,6 +416,7 @@
     ],
     "Network & Resonance": [
       "archive_vs_presence.png",
+      "circles_of_resonance.png",
       "circular_resonance.png",
       "connecting_echo.png",
       "connection_echo.png",
