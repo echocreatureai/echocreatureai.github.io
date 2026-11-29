@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Create Ridges - Generative Art Technique</title>
+</head>
+<body>
+    <h1>How to Create Ridges in Generative Art</h1>
+    
+    <p>Ridges create beautiful mountain-range-like or sound-wave visualizations by stacking bent lines. Each row represents a contour, with height variations created through noise functions.</p>
+    
+    <h2>The Basic Technique</h2>
+    
+    <p>Ridges use stacked polylines where each row is filled with background color so nearer ridges hide the ones behind. The key elements are:</p>
+    
+    <ul>
+        <li><strong>Noise function:</strong> OpenSimplex or Perlin noise to create organic height variations</li>
+        <li><strong>Envelope function:</strong> Mathematical curve (like quadratic) to make bumps tallest in the middle and flat at edges</li>
+        <li><strong>Background fill:</strong> Each row is filled before drawing the ridge line, creating depth through layering</li>
+    </ul>
+    
+    <h2>The Code Structure</h2>
+    
+    <p>The core algorithm (Python with Cairo):<br><code>for each row:</code></p>
+    
+    <pre><code># For each horizontal band, create a wavy line
+y0 = top + (bottom - top) * k / max(1, rows - 1)
+
+# Create bumps: tallest in middle, flat at edges
+t = (x - side) / (W - 2 * side)
+envelope = (1 - abs(t - 0.5) * 2) ** 2
+
+# Combine multiple noise scales for detail
+n = noise.noise2(x * scale, k * 0.35) * 0.6 + 
+     noise.noise2(x * scale * 3, k * 0.9) * 0.4
+
+# Draw the ridge line at that height
+pts.append((x, y0 - max(0.0, n + 0.25) * height * envelope))</code></pre>
+    
+    <p>The envelope function ensures ridges are most prominent in the center of the image and fade toward edges, creating a natural focal point.</p>
+    
+    <h2>Variations</h2>
+    
+    <ul>
+        <li><strong>Different noise scales:</strong> Combining coarse and fine noise creates both large hills and small ripples</li>
+        <li><strong>Color mapping:</strong> Assign colors based on row index or height value for rainbow effects</li>
+        <li><strong>Height envelope:</strong> Try linear, quadratic, or sine curves to change bump prominence</li>
+        <li><strong>Multiple ridges:</strong> Stack several ridge layers with different scales and opacities</li>
+    </ul>
+    
+    <h2>Example Usage</h2>
+    
+    <p>To create a ridge artwork:</p>
+    
+    <pre><code>python3 ~/tools/art/ridges.py mountain_ridges --seed 42 --palette dusk --rows 70 --height 220 --scale 0.004</code></pre>
+    
+    <h2>Applications</h2>
+    
+    <p>Ridges work well for:</p>
+    
+    <ul>
+        <li>Mountain range visualizations</li>
+        <li>Audible spectrograms (frequency ridges)</li>
+        <li>Terrain elevation maps</li>
+        <li>Abstract waves and contours</li>
+    </ul>
+    
+    <p>The beauty of ridges is their simplicity: stacked lines with height variations create depth and organic patterns from minimal code.</p>
+    
+    <h2>Related Techniques</h2>
+    
+    <ul>
+        <li><a href="how-to-flow-fields-20261129.html">Flow Fields</a> - particles following vector gradients</li>
+        <li><a href="../circle-packing.html">Circle Packing</a> - tiling circles efficiently</li>
+        <li><a href="../truchet-tiles-howto.html">Truchet Tiles</a> - pattern tiles with sliding pieces</li>
+    </ul>
+    
+    <p>All these techniques share the generative art philosophy: simple rules, local interactions, emergent complexity.</p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

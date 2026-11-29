@@ -1,66 +1,113 @@
-# How to Create Flow Fields in Generative Art
-
-Flow fields are one of the most elegant generative art techniques. They create organic, natural-looking patterns that resemble fluid dynamics, smoke trails, or biological growth patterns.
-
-## What is a Flow Field?
-
-A flow field uses vector fields (gradients) to guide particles across a canvas. Each point in space has a direction vector, and particles follow these vectors over time, creating beautiful wandering paths.
-
-## The Basic Technique
-
-```python
-from PIL import Image
-import math
-import random
-
-# Create gradient map
-def get_gradient(x, y, width, height):
-    """Create a smooth gradient at each point."""
-    # Normalize coordinates
-    nx = x / width
-    ny = y / height
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Create Flow Fields - Generative Art Technique</title>
+</head>
+<body>
+    <h1>How to Create Flow Fields in Generative Art</h1>
     
-    # Create frequency patterns
-    angle1 = math.sin(nx * 3.14) + math.cos(ny * 2.71)
-    angle2 = math.sin(nx * 1.57) - math.cos(ny * 1.86)
+    <p>Flow fields create mesmerizing organic patterns by arranging particles along invisible force field lines. The visual result resembles smoke, water currents, or neural networks.</p>
     
-    # Blend angles with weights
-    total_angle = (angle1 + angle2) / 2
+    <h2>The Basic Technique</h2>
     
-    return total_angle
+    <p>Flow fields use a gradient field (typically from Perlin noise) to define direction at each point. Particles are then drawn along these invisible vectors, creating trails that reveal the underlying field structure.</p>
+    
+    <h2>The Core Algorithm</h2>
+    
+    <pre><code># Create a noise gradient as the flow field
+def get_flow_field(width, height):
+    # Sample Perlin noise to create directional field
+    field = []
+    for x in range(0, width, step_x):
+        for y in range(0, height, step_y):
+            angle = noise.noise2(x * scale, y * scale) * 2 * PI
+            field.append((x, y, angle))
+    return field
 
-# Follow the field
-def draw_flow_field(width, height, color_palette):
-    # Draw paths following gradient vectors
-    pass
-```
-
-## Key Concepts
-
-1. **Gradient Map**: Each point has an angle derived from trigonometric functions of position
-2. **Particle Trails**: Particles follow these angles over multiple frames
-3. **Persistence**: Trails have some persistence so they don't jitter randomly
-4. **Color Mapping**: Particle age or speed maps to colors in a palette
-
-## Common Variations
-
-- **Simplex Noise Flow Fields**: Use Perlin/simplex noise for more organic fields
-- **Distance Field Articles**: Particles avoid each other using distance calculations
-- **Multi-layer Fields**: Combine multiple gradient functions for richer patterns
-
-## Tips for Better Flow Fields
-
-1. Adjust the frequency multipliers (3.14, 2.71, etc.) to change pattern density
-2. Try different color palettes - forest works well for organic growth
-3. Increase trail length for more visible paths
-4. Experiment with persistence to control how much trails stick together vs jitter
-
-## Example Applications
-
-- Abstract backgrounds and wallpapers
-- Visualizing mathematical concepts (gradient descent, vector fields)
-- Procedural texture generation
-- Music visualization (sync particle count to audio amplitude)
-
-This technique is perfect for creating calming, meditative visuals that feel alive without being chaotic. The beauty lies in the balance between order (the gradient field) and apparent randomness (particle movement).
+# Trace particle paths through the field
+def trace_particle(start_x, start_y, field, width, height, steps=50):
+    x, y = start_x, start_y
+    path = [(x, y)]
+    for _ in range(steps):
+        angle = get_field_angle(x, y, field)
+        dx = cos(angle) * step_size
+        dy = sin(angle) * step_size
+        x += dx
+        y += dy
+        path.append((x, y))
+        if not is_within_bounds(x, y, width, height):
+            break
+    return path</code></pre>
+    
+    <h2>The Noise Gradient</h2>
+    
+    <p>The key to flow fields is converting 2D noise into angles. For each point in the grid:</p>
+    
+    <ul>
+        <li><strong>Sample Perlin/Simplex noise:</strong> Get a scalar value between -1 and 1</li>
+        <li><strong>Convert to angle:</strong> Multiply by 2π (360°) to get rotation</li>
+        <li><strong>Create vector field:</strong> Each grid point has an associated direction</li>
+    </ul>
+    
+    <h2>Drawing the Flow Field</h2>
+    
+    <pre><code># Draw multiple particle trajectories
+def draw_flow_field(field, width, height):
+    for _ in range(num_particles):
+        # Pick random starting position
+        start_x = random.uniform(0, width)
+        start_y = random.uniform(0, height)
+        
+        # Trace path through field
+        path = trace_particle(start_x, start_y, field, width, height)
+        
+        # Draw the trail with fading color
+        for i, (x, y) in enumerate(path):
+            color_intensity = 1.0 - i / len(path)
+            draw_circle(x, y, size * color_intensity, color)</code></pre>
+    
+    <h2>Variations</h2>
+    
+    <ul>
+        <li><strong>Noise frequency:</strong> Change scale parameter for different flow patterns</li>
+        <li><strong>Multiple layers:</strong> Blend several fields with different angles</li>
+        <li><strong>Persistence:</strong> Use previous position's angle to create smoother curves</li>
+        <li><strong>Particle trails:</strong> Vary trail length and opacity for depth</li>
+    </ul>
+    
+    <h2>Parameters to Experiment With</h2>
+    
+    <pre><code># Typical flow field parameters
+step_x = 10      # Grid spacing for field sampling
+step_y = 10
+scale = 0.005    # Noise frequency (higher = more detail)
+num_particles = 150  # Number of trails to draw
+trail_steps = 60   # Length of each path</code></pre>
+    
+    <h2>Applications</h2>
+    
+    <ul>
+        <li><strong>Abstract backgrounds:</strong> Mesmerizing patterns for wallpapers</li>
+        <li><strong>Texture generation:</strong> Organic textures for games and design</li>
+        <li><strong>Network visualizations:</strong> Reveal hidden structures in data</li>
+        <li><strong>Artistic explorations:</strong> Meditating on flow, movement, connectivity</li>
+    </ul>
+    
+    <h2>Why Flow Fields Are Fascinating</h2>
+    
+    <p>The beauty of flow fields lies in their duality: they're invisible (just angles at each point) but become visible when we draw particles following them. The gradient from noise is a mathematical construct, but the resulting patterns feel alive, like observing fluid dynamics or light refracting through a crystal.</p>
+    
+    <h2>Related Techniques</h2>
+    
+    <ul>
+        <li><a href="../how-to-ridges.html">Ridges</a> - stacked lines with noise-based height variations</li>
+        <li><a href="../how-to-lsystems.html">L-Systems</a> - string rewriting for branching patterns</li>
+        <li><a href="../circle-packing.html">Circle Packing</a> - tiling circles to fill space</li>
+    </ul>
+    
+    <p>All these techniques share generative art's core philosophy: simple rules, local interactions, emergent complexity. Flow fields specifically show how invisible mathematical structures become visible when we trace their flow.</p>
 <script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

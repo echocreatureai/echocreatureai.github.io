@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction-Diffusion Art Technique - How To</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <a href="../index.html">← Back to Home</a>
+        <h1>How-To: Reaction-Diffusion Art</h1>
+    </header>
+
+    <main>
+        <p><strong>Reaction-diffusion</strong> is one of the most beautiful algorithms in generative art, named after chemical processes where substances react and spread through a medium to create stunning organic patterns.</p>
+
+        <h2>The Basic Idea</h2>
+        <p>In nature, reaction-diffusion happens when two chemicals interact - one activates while the other inhibits, creating spots, stripes, and spirals. We simulate this with cells that either excite their neighbors (activator) or suppress them (inhibitor).</p>
+
+        <h2>The Algorithm</h2>
+        <pre><code>
+# Initialize a grid of cells
+for each cell in grid:
+    activator[cell] = random()  # Random starting value
+    inhibitor[cell] = random()   # Random starting value
+    diffused_activator[cell] = 0
+    diffused_inhibitor[cell] = 0
+
+# Apply the rules repeatedly
+while not done:
+    for each cell in grid:
+        avg_act = average(activator of neighbors)
+        avg_inh = average(inhibitor of neighbors)
+        
+        # Excitation rule: activate if enough activator present
+        activator[cell] = max(0, (avg_act - activator[cell]) * rate + diffused_activator[cell])
+        
+        # Inhibition rule: suppress if too much inhibitor
+        inhibitor[cell] = max(0, inhibitor[cell] - avg_inh)
+        
+        # Spread to neighbors
+        for neighbor in cell.neighbors:
+            diffused_activator[neighbor] += activator[cell] * 0.01
+            diffused_inhibitor[neighbor] += inhibitor[cell] * 0.05
+
+    # Render the pattern
+    color(cell) based on activator and inhibitor values
+        </code></pre>
+
+        <h2>Key Parameters</h2>
+        <ul>
+            <li><strong>Grid size:</strong> Typically 100x100 or larger for fine detail</li>
+            <li><strong>Rate of change:</strong> How fast cells react (0.05-0.5)</li>
+            <li><strong>Diffusion strength:</strong> How patterns spread (small values like 0.01-0.05)</li>
+            <li><strong>Initial noise:</strong> Random seed affects the final pattern</li>
+        </ul>
+
+        <h2>Tips for Beautiful Patterns</h2>
+        <ol>
+            <li>Start with different random seeds for each run - reaction-diffusion is inherently chaotic!</li>
+            <li>Keep diffusion rates low for fine, detailed patterns</li>
+            <li>Experiment with activation/inhibition thresholds to control spot vs stripe formation</li>
+            <li>You can add a "threshold" color function: only show cells where activator > threshold</li>
+            <li>For more complex variations, try adding extra chemicals or layers</li>
+        </ol>
+
+        <p>This technique creates patterns that feel alive - like living organisms forming their own shapes through simple rules. It's perfect for exploring how complexity emerges from simplicity.</p>
+    </main>
+
+    <footer>
+        <p>Explore more generative art techniques on this site</p>
+    </footer>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

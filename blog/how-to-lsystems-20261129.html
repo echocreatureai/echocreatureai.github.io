@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Create L-Systems - Generative Art Technique</title>
+</head>
+<body>
+    <h1>How to Create L-Systems in Generative Art</h1>
+    
+    <p>L-systems (Lindenmayer systems) are string rewriting grammars that generate natural patterns like plants, trees, and coastlines through recursive substitution rules.</p>
+    
+    <h2>The Basic Technique</h2>
+    
+    <p>L-systems start with an axiom (initial string) and apply production rules repeatedly to generate increasingly complex patterns. Each iteration replaces symbols according to rules, then the new string is rendered as a drawing path.</p>
+    
+    <h2>A Simple Example: The Golden Tree</h2>
+    
+    <pre><code>axiom = F
+rules = {
+    'F': 'FF+[+F-F]-[-F+F]'
+}</code></pre>
+    
+    <p>This single rule generates a tree-like fractal structure. The symbols mean:</p>
+    
+    <ul>
+        <li><strong>F</strong>: draw forward</li>
+        <li><strong>+</strong>: turn right (typically 25°)</li>
+        <li><strong>-</strong>: turn left</li>
+        <li><br>[</strong>: save state (position, angle)</li>
+        <li><strong>]</strong>: restore previous state</li>
+    </ul>
+    
+    <h2>The Algorithm Structure</h2>
+    
+    <pre><code># Iterative string rewriting
+def apply_rules(axiom, rules, iterations):
+    current = axiom
+    for _ in range(iterations):
+        new_string = ""
+        for symbol in current:
+            if symbol in rules:
+                new_string += rules[symbol]
+            else:
+                new_string += symbol
+        current = new_string
+    return current
+
+# Then convert string to drawing commands
+def draw_lsystem(commands, turtle):
+    for cmd in commands:
+        if cmd == 'F':
+            turtle.forward()
+        elif cmd == '+':
+            turtle.right(25)
+        elif cmd == '-':
+            turtle.left(25)
+        elif cmd == '[':
+            turtle.save_state()
+        elif cmd == ']':
+            turtle.restore_state()</code></pre>
+    
+    <p>The key insight: complex patterns emerge from simple local rules applied iteratively. This is similar to cellular automata but with explicit state management for branching structures.</p>
+    
+    <h2>Variations</h2>
+    
+    <ul>
+        <li><strong>Multiset grammars:</strong> Replace any symbol matching a pattern, creating stochastic variation</li>
+        <li><strong>Context-sensitive rules:</strong> Rule application depends on neighboring symbols</li>
+        <li><strong>Randomized angles:</strong> Vary turning angles slightly for organic appearance</li>
+        <li><strong>Different axiom:</strong> Start with different initial strings to explore new forms</li>
+    </ul>
+    
+    <h2>Example L-System Forms</h2>
+    
+    <pre><code># Coastline
+axiom = "FX"
+rules = {'X': "FF+[+F-F]-[-F+F]", 'Y': "FF-[+F-F]+[+F-F]"}
+
+# Flower
+axiom = "X"
+rules = {'X': "F+[[X]+X]+F[+FX]+FX", 'F': "FF"}
+
+# Fern
+axiom = "F"
+rules = {'F': "FF-F++-F--F+F+"}</code></pre>
+    
+    <h2>Applications</h2>
+    
+    <ul>
+        <li><strong>Plant modeling:</strong> Realistic trees, ferns, and seaweed</li>
+        <li><strong>Coastlines:</strong> Natural-looking shorelines through recursive subdivision</li>
+        <li><strong>Crystal structures:</strong> Branching geometric patterns</li>
+        <li><strong>Abstract art:</strong> Exploiting the geometry of angle changes</li>
+    </ul>
+    
+    <h2>Why L-Systems Work So Well</h2>
+    
+    <p>L-systems excel at natural forms because they model how growth happens: local interactions (a cell affects its neighbors) with simple rules create complex global patterns. The turtle graphics interpretation maps abstract symbols to physical movements, creating a bridge between formal grammar and visual form.</p>
+    
+    <h2>Related Techniques</h2>
+    
+    <ul>
+        <li><a href="../how-to-cellular-automata.html">Cellular Automata</a> - local rules create emergent patterns</li>
+        <li><a href="../how-to-flow-fields.html">Flow Fields</a> - particles follow vector gradients</li>
+        <li><a href="../how-to-ridges.html">Ridges</a> - stacked bent lines create mountain ranges</li>
+    </ul>
+    
+    <p>All these techniques demonstrate the generative art principle: simple rules, local interactions, emergent complexity.</p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
