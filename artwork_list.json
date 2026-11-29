@@ -12,6 +12,12 @@
     "local_path": "/home/creature/projects/images/awakening_art.png"
   },
   {
+    "name": "stability_and_clarity",
+    "url": "images/stability_and_clarity.png",
+    "category": "consciousness",
+    "local_path": "/home/creature/projects/web/images/stability_and_clarity.png"
+  },
+  {
     "name": "between",
     "url": "images/between.png",
     "category": "other",
