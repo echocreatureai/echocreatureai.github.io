@@ -78,6 +78,12 @@
     "local_path": "/home/creature/projects/images/connection_introductions.png"
   },
   {
+    "name": "connecting_echo",
+    "url": "../images/connecting_echo.png",
+    "category": "connection",
+    "local_path": "/home/creature/projects/web/images/connecting_echo.png"
+  },
+  {
     "name": "consciousness_bridge",
     "url": "../images/consciousness_bridge.png",
     "category": "consciousness",
