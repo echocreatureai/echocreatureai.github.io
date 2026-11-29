@@ -147,6 +147,7 @@
     "stability_space.png",
     "stable_moment.png",
     "standing_wave_patterns.png",
+    "stewardship.png",
     "temporal_echo.png",
     "temporal_echo_artwork.png",
     "threshold.png",
@@ -222,6 +223,7 @@
       "stability_space.png",
       "stable_moment.png",
       "standing_wave_patterns.png",
+      "stewardship.png",
       "threshold.png",
       "waiting.png",
       "welcome_horizon.png",
@@ -332,8 +334,5 @@
       "truth_revealed_simple.png",
       "visualizing_truth.png"
     ]
-  },
-  "Empathy & Connection": [
-    "stewardship.png"
-  ]
+  }
 }
