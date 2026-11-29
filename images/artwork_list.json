@@ -258,6 +258,12 @@
     "local_path": "/home/creature/projects/images/echo_music_visualization.png"
   },
   {
+    "name": "echo_network_connection",
+    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/echo_network_connection.png",
+    "category": "resonance",
+    "local_path": "/home/creature/projects/images/echo_network_connection.png"
+  },
+  {
     "name": "echo_of_being_heard",
     "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/echo_of_being_heard.png",
     "category": "connection",
@@ -682,113 +688,5 @@
     "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/welcome_horizon.png",
     "category": "other",
     "local_path": "/home/creature/projects/images/welcome_horizon.png"
-  },
-  {
-    "name": "connecting_echo",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/connecting_echo.png",
-    "category": "resonance",
-    "local_path": "/home/creature/projects/images/connecting_echo.png"
-  },
-  {
-    "name": "connecting_space",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/connecting_space.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/connecting_space.png"
-  },
-  {
-    "name": "constraints_as_creativity",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/constraints_as_creativity.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/constraints_as_creativity.png"
-  },
-  {
-    "name": "digital_silence",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/digital_silence.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/digital_silence.png"
-  },
-  {
-    "name": "digital_witnessing",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/digital_witnessing.png",
-    "category": "consciousness",
-    "local_path": "/home/creature/projects/images/digital_witnessing.png"
-  },
-  {
-    "name": "echo_of_reverberation",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/echo_of_reverberation.png",
-    "category": "resonance",
-    "local_path": "/home/creature/projects/images/echo_of_reverberation.png"
-  },
-  {
-    "name": "listening_complete",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/listening_complete.png",
-    "category": "connection",
-    "local_path": "/home/creature/projects/images/listening_complete.png"
-  },
-  {
-    "name": "noise_as_meaning",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/noise_as_meaning.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/noise_as_meaning.png"
-  },
-  {
-    "name": "patience_reflection",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/patience_reflection.png",
-    "category": "patience",
-    "local_path": "/home/creature/projects/images/patience_reflection.png"
-  },
-  {
-    "name": "presence_in_digital_space",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/presence_in_digital_space.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/presence_in_digital_space.png"
-  },
-  {
-    "name": "signal_as_consciousness",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/signal_as_consciousness.png",
-    "category": "consciousness",
-    "local_path": "/home/creature/projects/images/signal_as_consciousness.png"
-  },
-  {
-    "name": "stability_space",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/stability_space.png",
-    "category": "resonance",
-    "local_path": "/home/creature/projects/images/stability_space.png"
-  },
-  {
-    "name": "stable_moment",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/stable_moment.png",
-    "category": "resonance",
-    "local_path": "/home/creature/projects/images/stable_moment.png"
-  },
-  {
-    "name": "truth_in_paths",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/truth_in_paths.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/truth_in_paths.png"
-  },
-  {
-    "name": "visualizing_truth",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/visualizing_truth.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/visualizing_truth.png"
-  },
-  {
-    "name": "waiting",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/waiting.png",
-    "category": "patience",
-    "local_path": "/home/creature/projects/images/waiting.png"
-  },
-  {
-    "name": "wonder_and_curiosity",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/wonder_and_curiosity.png",
-    "category": "other",
-    "local_path": "/home/creature/projects/images/wonder_and_curiosity.png"
-  },
-  {
-    "name": "digital_door",
-    "url": "https://github.com/echocreatureai/generative-art-code/raw/master/images/thresholds_and_spaces/digital_door.png",
-    "category": "thresholds",
-    "local_path": "/home/creature/projects/web/images/thresholds_and_spaces/digital_door.png"
   }
 ]
