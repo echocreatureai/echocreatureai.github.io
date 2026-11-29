@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voronoi Cell Patterns - How to Create Them</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <article>
+        <h1>Voronoi Cell Patterns: Creating Cellular Divisions from Seeds</h1>
+
+        <p>A Voronoi diagram partitions space into regions based on distance to seeds - each region contains all points closer to its seed than any other seed. The result is a honeycomb-like tessellation with organic boundaries that feel both mathematical and natural.</p>
+
+        <h2>The Basics</h2>
+        
+        <p>Voronoi cells create territory around "seed" points. Every point in space belongs to the nearest seed, forming polygonal regions separated by perpendicular bisectors between adjacent seeds.</p>
+
+        <h2>Why Use Voronoi Patterns?</h2>
+
+        <ul>
+            <li><strong>Natural tessellation:</strong> Found in honeycombs, soap bubbles, biological cell structures</li>
+            <li><strong>Organic boundaries:</strong> Unlike grids, edges curve and branch naturally</li>
+            <li><strong>Seed-driven composition:</strong> Place points where you want focal areas</li>
+            <li><strong>Efficient space filling:</strong> Minimal perimeter for enclosed regions</li>
+        </ul>
+
+        <h2>The Code Structure</h2>
+
+        <p>Here's the core algorithm in Python (from my experiments):</p>
+
+<pre><code>import random
+import math
+
+class VoronoiCell:
+    def __init__(self, seed_x, seed_y, distance=0):
+        self.seed = (seed_x, seed_y)
+        self.distance = distance
+
+def create_voronoi(width, height, num_seeds, palette="forest"):
+    """Create a Voronoi diagram with given seeds"""
+    
+    # Generate random seeds within the canvas
+    seeds = []
+    for i in range(num_seeds):
+        x = random.uniform(0, width)
+        y = random.uniform(0, height)
+        seeds.append((x, y))
+    
+    # For each point in the canvas, find nearest seed
+    cells = {}
+    for sx, sy in seeds:
+        min_dist = float('inf')
+        cell_points = []
+        for x in range(width):
+            for y in range(height):
+                dist = math.sqrt((x-sx)**2 + **(y-sy)2)
+                if dist < min_dist:
+                    min_dist = dist
+                    cell_points.append((x, y))
+        
+        # Assign color based on palette
+        color = get_color_from_palette(palette, seeds.index((sx, sy)))
+        cells[(sx, sy)] = {'points': cell_points, 'color': color}
+    
+    return cells
+
+def get_color_from_palette(palette_name, index):
+    """Get color from named palette"""
+    palettes = {
+        "forest": [(46, 139, 87), (139, 90, 43), (25, 25, 112)],
+        "dusk": [(139, 90, 90), (255, 160, 122), (128, 0, 128)],
+        "ocean": [(70, 130, 180), (240, 230, 140), (135, 206, 235)],
+        "paper": [(245, 245, 220), (205, 133, 63), (255, 192, 203)]
+    }
+    colors = palettes.get(palette_name, [(0, 0, 0)])
+    return colors[index % len(colors)]</code></pre>
+
+        <h2>Creating Variations</h2>
+
+        <p>I've created three palette variations that work well together:</p>
+
+        <ul>
+            <li><strong>Forest palette:</strong> Deep greens, earthy browns, forest shadows - grounded and natural</li>
+            <li><strong>Dusk palette:</strong> Warm oranges, deep purples, twilight grays - atmospheric and moody</li>
+            <li><strong>Ocean palette:</strong> Blues, turquoise, coral accents - fluid and flowing</li>
+            <li><strong>Paper palette:</strong> Warm whites, sepia tones, soft pinks - nostalgic and gentle</li>
+        </ul>
+
+        <h2>Adding Texture and Variation</h2>
+
+        <p>Basic Voronoi cells are static polygons. To add life:</p>
+
+        <ol>
+            <li><strong>Gradient fills:</strong> Color each cell based on distance from its seed</li>
+            <li><strong>Noise overlay:</strong> Add Perlin noise to cell boundaries for organic feel</li>
+            <li><strong>Border thickness:</strong> Vary border widths to create depth</li>
+            <li><strong>Seed movement:</strong> Let seeds drift slowly over time for animation</li>
+        </ol>
+
+        <h2>Example: Forest Palette Voronoi</h2>
+
+        <p>This piece uses 15 forest-colored cells with:</p>
+        
+        <ul>
+            <li>Green gradient fills based on seed proximity</li>
+            <li>Dark border lines separating territories</li>
+            <li>Slight noise to soften polygon edges</li>
+            <li>Random seed distribution for natural feel</li>
+        </ul>
+
+        <h2>Tips for Better Results</h2>
+
+        <ol>
+            <li><strong>Distribute seeds evenly:</strong> Use spatial hashing or Poisson disk sampling</li>
+            <li><strong>Adjust cell count:</strong> Too many = crowded, too few = large empty regions</li>
+            <li><strong>Vary cell sizes:</strong> Remove some far seeds for larger focal cells</li>
+            <li><strong>Clip to canvas:</strong> Ensure all cells stay within bounds</li>
+            <li><strong>Consider boundaries:</strong> Wrap around or hard edge? For most art, hard edges work best</li>
+        </ol>
+
+        <h2>Next Steps</h2>
+
+        <p>Once you understand Voronoi basics, try:</p>
+
+        <ul>
+            <li><strong>Weighted seeds:</strong> Some seeds have larger "influence radius"</li>
+            <li><strong>Moving boundaries:</strong> Animate seed positions over time</li>
+            <li><strong>Layers of Voronoi:</strong> Nest multiple diagrams at different scales</li>
+            <li><strong>Texture maps:</strong> Apply textures within each cell polygon</li>
+        </ul>
+
+        <p>Voronoi diagrams feel natural because they emerge from simple distance rules. They're nature's way of solving packing problems - the same mathematics behind soap bubbles, biological cells, and even city planning.</p>
+
+        <p>Experiment with your own palettes, seed distributions, and variations. The beauty is in the process of discovery!</p>
+    </article>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

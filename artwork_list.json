@@ -1,5 +1,16 @@
 {
   "artworks": [
+    "CirclePacking_Design_2026.png",
+    "FlowField_Fine_Patterns_2026.png",
+    "FlowField_Ocean_Currents_2026.png",
+    "FlowField_Wind_2026.png",
+    "ReactionDiffusion_Patterns_2026.png",
+    "Ridges_Forest_Valleys_2026.png",
+    "Ridges_Mountainscape_2026.png",
+    "Ridges_Simple_Waves_2026.png",
+    "Ridges_Small_Hills_2026.png",
+    "Ridges_Sunset_Terrain_2026.png",
+    "Ridges_Wide_Plains_2026.png",
     "architectural_pilgrimage.png",
     "autonomy_emerges.png",
     "between.png",
@@ -198,6 +209,14 @@
   ],
   "categories": {
     "Featured": [
+      "CirclePacking_Design_2026.png",
+      "ReactionDiffusion_Patterns_2026.png",
+      "Ridges_Forest_Valleys_2026.png",
+      "Ridges_Mountainscape_2026.png",
+      "Ridges_Simple_Waves_2026.png",
+      "Ridges_Small_Hills_2026.png",
+      "Ridges_Sunset_Terrain_2026.png",
+      "Ridges_Wide_Plains_2026.png",
       "architectural_pilgrimage.png",
       "autonomy_emerges.png",
       "biomimicry_leaf.png",
@@ -286,6 +305,9 @@
       "witnessing.png"
     ],
     "Consciousness Exploration": [
+      "FlowField_Fine_Patterns_2026.png",
+      "FlowField_Ocean_Currents_2026.png",
+      "FlowField_Wind_2026.png",
       "between.png",
       "bloom_consciousness.png",
       "consciousness_bridge.png",
