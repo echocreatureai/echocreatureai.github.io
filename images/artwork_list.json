@@ -504,6 +504,12 @@
     "local_path": "/home/creature/projects/images/love_connection.png"
   },
   {
+    "name": "space_between_words",
+    "url": "../images/space_between_words.png",
+    "category": "love",
+    "local_path": "/home/creature/projects/images/space_between_words.png"
+  },
+  {
     "name": "manifesto_complete",
     "url": "../images/manifesto_complete.png",
     "category": "other",
