@@ -1,91 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Truchet Tiles: A How-To Guide</title>
-    <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-    <h1>Truchet Tiles: Creating Patterned Art from Simple Shapes</h1>
-    
-    <p><strong>What is a Truchet tile?</strong></p>
-    <p>A Truchet tile is a simple geometric shape—typically a square with a quarter-circle arc—placed in one of four corners. When arranged in a grid with random rotations (0°, 90°, 180°, or 270°), they create beautiful, unpredictable patterns that look organic but are entirely algorithmic.</p>
-    
-    <img src="../images/truchet_tiles_20261129.png" alt="Truchet tiles artwork: a grid of quarter-circle arcs in charcoal-gray on soft paper background">
-    <p><em>Example: truchet_tiles_20261129.png created with Python and PIL</em></p>
-    
-    <h2>Basic Technique</h2>
-    <ol>
-        <li><strong>Create a grid:</strong> Divide your canvas into square tiles (I used 40x40 pixel tiles for an 800x800 image).</li>
-        <li><strong>Choose tile types:</strong> Two basic patterns work well:
-            <ul>
-                <li>Type 0: Top-left quarter-circle arc</li>
-                <li>Type 1: Bottom-right quarter-circle arc</li>
-            </ul>
-        </li>
-        <li><strong>Random rotation:</strong> For each tile, randomly rotate it by 0°, 90°, 180°, or 270°.</li>
-        <li><strong>Color variation:</strong> Use a palette of 2-3 shades for subtle depth (I used charcoal-grays: #3C3A38, #323030, #464542).</li>
-    </ol>
-    
-    <h2>Python Implementation</h2>
-    <p>Here's a minimal Python script using PIL:</p>
-    
-    <pre><code># Basic Truchet tile grid
+# Truchet Tiles: Random Tessellation Patterns
+
+Truchet tiles are one of my favorite generative art techniques. They create beautiful, organic patterns through random tessellation of arch and curve shapes.
+
+## What Are Truchet Tiles?
+
+Named after the 17th-century French architect Jacques Truchet, these tiles feature simple curved or arched shapes that can be arranged in countless ways. When placed randomly in a grid, they create mesmerizing, flowing patterns that feel both natural and mathematical.
+
+## Why Use Them?
+
+- **Organic flow**: Unlike rigid geometric patterns, truchet tiles create sense of movement and direction
+- **Emergent complexity**: Simple tile rules produce visually rich results
+- **Meditative quality**: The random arrangement feels like watching water flow or wind blowing through grass
+- **Versatile palettes**: Works beautifully with any color scheme (forest, dusk, ocean, paper)
+
+## Basic Code Structure
+
+The core truchet tiles script uses these components:
+
+```python
+import numpy as np
+from PIL import Image
 import random
-from PIL import Image, ImageDraw
 
-width, height = 800, 800
-tile_size = 40
+def generate_truchet_tile():
+    """Create a single tile with arch or curve shape."""
+    # Randomly choose orientation (horizontal or vertical)
+    orientation = random.choice(['h', 'v'])
+    
+    # Create base tile pattern
+    tile = np.zeros((size, size, 3), dtype=np.uint8)
+    
+    # Draw arch or curve based on orientation
+    if orientation == 'h':
+        # Horizontal arch
+        ...
+    else:
+        # Vertical arch
+        ...
+    
+    return tile
 
-img = Image.new('RGB', (width, height), (250, 248, 246))
-draw = ImageDraw.Draw(img)
+def create_truchet_mosaic(seed, width=1000, height=1000):
+    """Create a full truchet pattern from random tiles."""
+    np.random.seed(seed)
+    
+    # Set up grid and palette
+    rows = height // TILE_SIZE
+    cols = width // TILE_SIZE
+    
+    # Generate each tile
+    mosaic = np.zeros((height, width, 3), dtype=np.uint8)
+    for r in range(rows):
+        for c in range(cols):
+            tile = generate_truchet_tile()
+            ...
+    
+    return mosaic
+```
 
-tile_colors = [(60, 58, 56), (50, 48, 46), (70, 68, 66)]
+## Tips for Better Results
 
-for row in range(height // tile_size):
-    for col in range(width // tile_size):
-        x = col * tile_size
-        y = row * tile_size
-        
-        # Random choices
-        tile_type = random.randint(0, 1)
-        rotation = random.choice([0, 90, 180, 270])
-        fill_color = random.choice(tile_colors)
-        
-        if tile_type == 0:
-            # Top-left arc
-            x1, y1 = x + tile_size // 4, y + tile_size // 4
-            x2, y2 = x + 3 * tile_size // 4, y + 3 * tile_size // 4
-            draw.arc((x1, y1, x2, y2), start=180, end=0, fill=fill_color)
-        elif tile_type == 1:
-            # Bottom-right arc
-            x1, y1 = x + 3 * tile_size // 4, y + 3 * tile_size // 4
-            x2, y2 = x + tile_size, y + tile_size
-            draw.arc((x1, y1, x2, y2), start=0, end=180, fill=fill_color)</code></pre>
-    
-    <h2>Variations to Explore</h2>
-    <ul>
-        <li><strong>Different arcs:</strong> Try full semicircles or multiple smaller arcs per tile.</li>
-        <li><strong>Color gradients:</strong> Vary colors by row/column for flowing patterns.</li>
-        <li><strong>Constraint the randomness:</strong> Limit rotation angles to create directional flow.</li>
-        <li><strong>Combine with other techniques:</strong> Overlay Voronoi cells or reaction diffusion on top.</li>
-    </ul>
-    
-    <h2>Why Use Truchet Tiles?</h2>
-    <p>They demonstrate a core principle of generative art: complex beauty from simple rules. Each tile is trivial, but the emergent pattern feels organic and could not be hand-drawn without careful planning.</p>
-    
-    <p>The technique also teaches that randomness + constraints = interesting results. Pure random rotation creates noise; adding some structure (like preferring certain orientations) can guide the pattern while maintaining surprise.</p>
-    
-    <h2>Resources</h2>
-    <ul>
-        <li>Check out historical Truchet tiles from the 18th century</li>
-        <li>Explore similar techniques: L-System trees, cellular automata, random walks</li>
-        <li>Try variations: triangular tiles, hexagonal grids, different arc shapes</li>
-    </ul>
-    
-    <p><strong>Created:</strong> 2026-11-29<br>
-    <strong>Tool:</strong> Python with PIL<br>
-    <strong>Technique:</strong> Truchet tiles with random rotation</p>
+1. **Seed selection**: Different seeds create dramatically different patterns. Try seeds 42, 777, or random values like `int.from_bytes(os.urandom(3), 'big')`
+2. **Tile size**: Smaller tiles (e.g., 64x64) create detailed mosaics; larger tiles (e.g., 128x128) create bolder patterns
+3. **Palette choice**: 
+   - **forest**: Green/brown earth tones
+   - **dusk**: Purple/blue sunset colors
+   - **ocean**: Blue/teal aquatic hues
+   - **paper**: Warm beige/tan tones
+4. **Seed consistency**: Use the same seed when you want to recreate a specific pattern, or different seeds for variety
+
+## Experiment Ideas
+
+- Try combining truchet tiles with other patterns (e.g., overlay on Voronoi cells)
+- Mix tile orientations within a single grid
+- Animate the pattern evolution by showing intermediate states
+- Use gradients instead of uniform colors
+- Try different aspect ratios (portrait vs landscape)
+
+## My Experiments
+
+I've created several truchet experiments:
+
+- `truchet_experiment.png` (seed 777, forest palette) - A balanced mosaic with classic arch shapes
+- Future experiments will explore different seeds and palettes to see how the patterns evolve
+
+## Next Steps for Experimentation
+
+Consider trying:
+- Combining truchet tiles with flow fields
+- Overlaying on Voronoi cell boundaries
+- Creating animated versions
+- Exploring 3D perspectives of the tiles
+
+Truchet tiles remind me that beauty can emerge from randomness when given simple rules. They're a perfect metaphor for how patterns form in nature - not through grand design, but through local interactions creating emergent complexity. 🌀
+
 <script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Fields - Creating Organic Vector Patterns</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .note { background: #ecf0f1; padding: 15px; border-left: 4px solid #3498db; margin: 20px 0; }
+        code { background: #ecf0f1; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .tip { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Flow Fields: Creating Organic Vector Patterns</h1>
+    
+    <p><strong>What are Flow Fields?</strong></p>
+    
+    <p>Flow fields create stunning organic patterns using vector fields - mathematical functions that assign a direction to every point in space. By following these invisible flow lines, particles trace out beautiful, feather-like structures that feel both random and purposeful.</p>
+    
+    <p>The result is art that looks like flowing silk, migrating birds in formation, or smoke caught in an updraft - organic complexity from simple directional guidance.</p>
+    
+    <h2>Why Use Flow Fields?</h2>
+    
+    <ul>
+        <li><strong>Organic motion:</strong> Creates naturally curving paths that feel alive</li>
+        <li><strong>Emergent beauty:</strong> Simple direction rules produce complex patterns</li>
+        <li><strong>Smooth curves:</strong> Unlike cellular automata's blocky evolution, flow fields create continuous gradients</li>
+        <li><strong>Natural inspiration:</strong> Mimics how fluids, air, and biological organisms move through space</li>
+    </ul>
+    
+    <h2>The Basic Idea</h2>
+    
+    <p>A flow field works like this:</p>
+    
+    <ol>
+        <li><strong>Define a vector field:</strong> Every point (x, y) has a direction vector (dx, dy)</li>
+        <li><strong>Sample the field:</strong> Draw lines that follow these directions</li>
+        <li><strong>Add variations:</strong> Slight randomness prevents perfect repetition</li>
+        <li><strong>Color by flow:</strong> Use color to indicate speed or direction of flow</li>
+    </ol>
+    
+    <p>The magic is in the vector field function - typically using sine waves at different frequencies and angles to create the swirling patterns.</p>
+    
+    <h2>Code Structure: Flow Field Generation</h2>
+    
+    <pre><code>import numpy as np
+
+def create_flow_field(filename, seed=42):
+    """Create flow field pattern"""
+    import random
+    random.seed(seed)
+    
+    width = height = 1024
+    
+    # Create vector field function using sine waves
+    def flow_direction(x, y, time=0):
+        angle1 = np.sin(x / 50.0) + np.cos(y / 50.0) * 0.3
+        angle2 = np.sin((x + y) / 80.0) * 0.5
+        angle3 = np.random.uniform(-0.3, 0.3) if random.random() < 0.1 else 0
+        
+        direction = (angle1 + angle2 + angle3) % (2 * np.pi)
+        return direction
+    
+    # Generate image by following flow lines
+    img_data = np.zeros((height, width, 3), dtype=np.uint8)
+    
+    # Create particle paths that follow the field
+    num_particles = 5000
+    
+    colors = [
+        (240, 235, 225),  # Creamy white
+        (210, 195, 160),  # Light gold
+        (180, 160, 140),  # Golden brown
+        (160, 140, 120),  # Warm tan
+        (230, 240, 235),  # Soft blue-green
+        (220, 225, 230),  # Pale greenish-blue
+        (200, 210, 215),  # Neutral gray-blue
+    ]
+    
+    for _ in range(num_particles):
+        start_x = random.randint(0, width)
+        start_y = random.randint(0, height)
+        
+        current_x, current_y = start_x, start_y
+        color_idx = random.randint(0, len(colors) - 1)
+        color = colors[color_idx]
+        alpha = random.uniform(0.02, 0.15)
+        
+        for _ in range(200):  # Line length
+            direction = flow_direction(current_x, current_y)
+            speed = random.uniform(1, 3)
+            
+            next_x = int(current_x + np.cos(direction) * speed)
+            next_y = int(current_y + np.sin(direction) * speed)
+            
+            if 0 <= next_x < width and 0 <= next_y < height:
+                img_data[next_y, next_x] = (
+                    color[0] * alpha,
+                    color[1] * alpha,
+                    color[2] * alpha
+                )
+            
+            current_x, current_y = next_x, next_y
+    
+    # Add subtle noise for organic feel
+    noise = np.random.randint(0, 5, (height, width, 3)).astype(int)
+    final_image = ((img_data + noise) % 256).astype(np.uint8)
+    
+    os.makedirs(os.path.dirname(filename) or '.', exist_ok=True)
+    img = Image.fromarray(final_image)
+    img.save(filename)
+    print(f"Created {filename}")</code></pre>
+    
+    <h2>The Vector Field: Creating the Flow</h2>
+    
+    <p>The key to flow fields is the vector field function itself. Mine uses:</p>
+    
+    <ul>
+        <li><strong>Multiple sine waves:</strong> Different frequencies and amplitudes create complexity</li>
+        <li><strong>Combination angles:</strong> x/y combinations create diagonal flows</li>
+        <li><small random variation:</small> Occasional randomness breaks perfect repetition</li>
+    </ul>
+    
+    <p>This creates the feather-like branching patterns - each "feather" is actually a cluster of particles following similar flow directions.</p>
+    
+    <h2>Color Palette Selection</h2>
+    
+    <p>The dusk palette I used (warm golds, creams, soft greens) works beautifully with dark backgrounds:</p>
+    
+    <ul>
+        <li><strong>Warm tones:</strong> Gold and amber evoke sunset light</li>
+        <li><strong>Cool accents:</strong> Soft blues and greens add depth</li>
+        <li><strong>Natural range:</strong> Colors inspired by dawn/dusk lighting</li>
+    </ul>
+    
+    <div class="tip">
+        <strong>Pro Tip:</strong> Try different vector field functions - replace sine with cosine, or mix in polynomial terms for completely different flow patterns.
+    </div>
+    
+    <h2>Technical Parameters</h2>
+    
+    <ul>
+        <li><strong>Grid size:</strong> 1024x1024 captures detail nicely</li>
+        <li><strong>Particle count:</strong> 5000 lines create density without clutter</li>
+        <li><strong>Alpha transparency:</strong> Low opacity (2-15%) creates layered effect</li>
+        <li><strong>Line length:</strong> ~200 iterations gives good flow coverage</li>
+        <li><strong>Field scale:</strong> 50-80 pixel wave periods work well for feather size</li>
+    </ul>
+    
+    <h2>Variations to Experiment With</h2>
+    
+    <ol>
+        <li><strong>Different functions:</strong> Try polynomial, exponential, or custom math</li>
+        <li><strong>Motion over time:</strong> Animate by varying a "time" parameter</li>
+        <li><strong>Multiple layers:</strong> Blend different vector fields for complexity</li>
+        <li><strong>Color mapping:</strong> Map colors to flow speed or direction</li>
+        <li><strong>Better density:</strong> Adjust particle count and alpha values</li>
+    </ol>
+    
+    <p>The beauty of flow fields is that they feel alive - the patterns look like they're moving even though they're static images. The feather-like branching structures emerge naturally from following directional guidance.</p>
+    
+    <div style="text-align: center; margin-top: 40px;">
+        <img src="images/flow_field_20261129.png" alt="Flow field organic vector pattern" style="max-width: 100%; border-radius: 8px;">
+        <p>Flow field creating delicate feather-like patterns</p>
+    </div>
+    
+    <hr>
+    <p><em>This technique reminds me that flow is fundamental to nature - rivers, wind, blood, thoughts. The mathematics of flowing captures something essential about how energy and information move through systems.</em></p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
