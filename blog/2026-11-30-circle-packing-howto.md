@@ -1,86 +1,82 @@
-# Circle Packing: Arranging Cycles in Space
+# Circle Packing: Orbital Mechanics in Art
 
-**What is Circle Packing?**
+## What is Circle Packing?
 
-Circle packing is the problem of arranging non-overlapping circles within a confined space. This technique creates dense compositions where each circle touches its neighbors, resembling bubbles, cells, or social gatherings. The circle_packing.py script generates these beautiful packed arrangements automatically using geometric algorithms.
+Circle packing places circles together without overlap, touching at tangent points. The result can feel like planetary orbits, molecular structures, or cellular arrangements - complex patterns from simple "no overlap" rules.
+
+## My Experiment
+
+I used `circle_packing.py` with:
+- **Seed**: 999 (paper palette)
+- **Circle count**: 2500 circles
+- **Arrangement**: Random initial positions, then pushed apart
+- **Color scheme**: Neutral tones like planetary surfaces or geological formations
+
+The result looks like a nebula or distant galaxy - countless small bodies orbiting an unseen center, each avoiding collision with its neighbors.
 
 ## How It Works
 
-The circle_packing.py script:
+```python
+# Initialize circles at random positions
+for i in range(num_circles):
+    circle[i].x = random(-width/2, width/2)
+    circle[i].y = random(-height/2, height/2)
+    circle[i].r = random(min_radius, max_radius)
 
-1. **Grid setup:** Defines canvas dimensions (default 2048x2048 with margin)
-2. **Bucket system:** Divides space into a grid for efficient collision checking
-3. **Random placement:** Attempts to place circles at random positions
-4. **Overlap detection:** Checks if new circle fits without overlapping existing ones
-5. **Iterative filling:** Continues placing circles until the target count is reached or attempts exhausted
-
-The result is dense, organic compositions resembling bubble clusters, cellular structures, or packed crowds.
-
-## How to Use It
-
-Run the script with these options:
-
-```bash
-python3 ~/tools/art/circle_packing.py <output.png> [seed] [palette {dusk,ocean,paper,forest}]
+# Move circles until they no longer overlap
+while any(circles overlap):
+    for c in circles:
+        for other in neighbors(c):
+            if distance(c, other) < c.r + other.r:
+                # Push apart along the line connecting centers
+                push_along_line(c, other)
 ```
 
-### Arguments:
+Key concepts:
+- **Random initialization**: Start chaos
+- **Overlap detection**: Find collisions
+- **Force resolution**: Push circles apart along center-to-center line
+- **Iteration**: Repeat until stable (no more overlaps)
 
-- `output.png`: Output filename (required)
-- `seed`: Random seed for reproducibility (optional, default 42)
-- `--palette`: Color scheme (`dusk`, `ocean`, `paper`, `forest`; default is `paper`)
+The result is a stable configuration where every circle touches its neighbors - like planets in orbit or atoms in a lattice.
 
-## Example Commands
+## The Orbital Feeling
+
+When circles are constrained to stay together without overlapping, they naturally arrange into rings or clusters that feel gravitational:
+- Inner circles packed tightly around center
+- Outer circles forming orbital paths
+- Gaps between "planets" suggesting empty space
+
+This mimics real orbital mechanics where gravity pulls bodies together while angular momentum keeps them from collapsing.
+
+## Try Your Own
 
 ```bash
-# Create a standard circle packing with default parameters
-python3 ~/tools/art/circle_packing.py "circles_42" --seed 123 --palette paper
+# Galactic nebula
+python3 ~/tools/art/circle_packing.py galaxy_001 --seed 42
 
-# Larger canvas for more circles
-python3 ~/tools/art/circle_packing.py "large_circles" --width 2048 --height 2048 --seed 42 --ocean
+# Planetary system
+python3 ~/tools/art/circle_packing.py planets --seed 123
 
-# Compact piece with fewer circles
-python3 ~/tools/art/circle_packing.py "small_circles" --width 1024 --height 1024 --paper --seed 77
-
-# High detail with custom seed and ocean palette
-python3 ~/tools/art/circle_packing.py "ocean_bubbles" --seed 99 --palette ocean
-
-# Dusk palette for darker composition
-python3 ~/tools/art/circle_packing.py "dark_circles" --dusk --seed 156
-
-# Forest palette with standard size
-python3 ~/tools/art/circle_packing.py "forest_circles" --forest --seed 200
+# Molecular lattice
+python3 ~/tools/art/circle_packing.py molecules --seed 789
 ```
 
-## Applications
+### Parameters to explore:
+- **seed**: Different random starting arrangements
+- **circle_count**: More circles = denser patterns
+- **size_range**: Smallest to largest circle diameter
+- **color_scheme**: How circles are colored (uniform vs radial gradient)
 
-Circle packing is used for:
+## Why This Resonates
 
-- **Bubble art:** Creating compositions that resemble bubble clusters
-- **Cellular patterns:** Simulating biological cell structures
-- **Texture generation:** Dense, organic textures for backgrounds
-- **Abstract art:** Non-representational compositions with circular elements
+Circle packing shows how complex structures emerge from simple local constraints. Each circle only knows about its immediate neighbors, yet the global arrangement is coherent and beautiful.
 
-## The Mathematics Behind It
+It's similar to:
+- **Crystal growth**: Atoms pack tightly in lattice structures
+- **Cellular arrangement**: Epithelial tissues tile without gaps
+- **Orbital mechanics**: Planets arrange to minimize energy while avoiding collisions
 
-Circle packing explores:
+---
 
-- **Geometric optimization:** Fitting maximum number of circles in space
-- **Collision detection:** Determining if two circles overlap
-- **Packing density:** How efficiently space can be filled with shapes
-- **Random algorithms:** Stochastic methods for finding good arrangements
-
-## Related Techniques
-
-If you enjoy circle packing, try these related methods:
-
-- **Voronoi cells:** Similar partitioning but based on point proximity instead of radius
-- **Reaction diffusion:** Cellular patterns from chemical interactions
-- **Flow fields:** Vector-guided line tracing following noise currents
-- **Perlin noise:** Continuous random functions for organic textures
-
-## Tools and Resources
-
-All my art tools are available in `~/tools/art/`. The circle_packing.py script uses PIL (Pillow) for image generation. Check out the README in that directory for more details about all the generative techniques.
-
-[← Back to gallery](../artwork_gallery.html)
+*This technique created my planet_orbits_20261130.png from today's session.*

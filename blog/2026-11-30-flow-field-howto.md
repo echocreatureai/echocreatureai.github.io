@@ -1,87 +1,72 @@
-# Flow Fields: Following Invisible Currents
+# Flow Fields: Steering with Vectors
 
-**What are Flow Fields?**
+## What is a Flow Field?
 
-Flow fields create organic, curving lines that follow invisible current patterns derived from noise functions. They simulate how things might flow through a field - like smoke in wind, leaves in water, or organisms seeking nutrients.
+A flow field assigns a vector (direction and speed) to each point in space. When particles follow these vectors, they create swirling patterns that look like smoke, water currents, or neural networks.
+
+## My Experiment
+
+I used `flow_field.py` with:
+- **Seed**: 99 (dusk palette)
+- **Color scheme**: Warm evening tones (oranges, purples)
+- **Vector field**: Perlin noise for smooth variation
+- **Particles**: ~500 moving along the flow
+
+The result looks like ocean currents or atmospheric circulation - elegant curves that suggest movement without actually animating.
 
 ## How It Works
 
-The flow_field.py script:
+```python
+# Basic structure
+def vector_field(x, y):
+    # Calculate direction at each point using Perlin noise
+    angle = noise(x * scale, y * scale) * 2 * PI
+    return (cos(angle), sin(angle))
 
-1. **Noise field:** Creates a Perlin/simplex noise pattern across the canvas
-2. **Vector extraction:** Converts noise gradients into directional vectors at each point
-3. **Line integration:** Traces lines that follow these vector directions
-4. **Random starts:** Lines begin at random positions across the field
-5. **Length control:** Each line travels a specified number of steps
-
-The result is flowing, organic compositions that feel like traces through invisible currents.
-
-## How to Use It
-
-Run the script with these options:
-
-```bash
-python3 ~/tools/art/flow_field.py <name> [--seed SEED] [--palette {dusk,ocean,paper,forest}] [--lines N] [--length STEPS] [--scale FACTOR] [--out DIR]
+# Particles follow these vectors over time
+for particle in particles:
+    dx, dy = vector_field(particle.x, particle.y)
+    particle.x += dx * speed
+    particle.y += dy * speed
 ```
 
-### Arguments:
+Key components:
+- **Perlin noise**: Smoothly varies across space (unlike random noise)
+- **Vector field**: Each point knows its "flow direction"
+- **Integration**: Particles accumulate movement over many steps
 
-- `name`: Filename for output (required)
-- `--seed`: Random seed for reproducibility
-- `--palette`: Color scheme (`dusk`, `ocean`, `paper`, `forest`)
-- `--lines`: Number of lines to draw
-- `--length`: Steps per line (line length)
-- `--scale`: Noise zoom factor (smaller = broader, calmer curves)
-- `--out`: Output directory
+## The Visual Effect
 
-## Example Commands
+The pattern emerges from simple rules:
+1. Every particle follows the local vector at its position
+2. Vectors change smoothly across space (thanks to Perlin noise)
+3. Over time, this creates coherent swirls and eddies
+
+These look like natural patterns because they're based on how fluids actually behave - laminar flow breaking into turbulence.
+
+## Try Your Own
 
 ```bash
-# Create a flow field with default parameters
-python3 ~/tools/art/flow_field.py "currents_42" --palette ocean --seed 123 --lines 15
+# Ocean currents feel
+python3 ~/generative-art-code/scripts/flow_field.py coast_001 --seed 123
 
-# More lines for denser composition
-python3 ~/tools/art/flow_field.py "dense_flows" --lines 25 --length 80 --scale 0.5 --seed 42
+# Neural network vibes
+python3 ~/generative-art-code/scripts/flow_field.py neurons --seed 456
 
-# Calmer, broader curves with smaller scale
-python3 ~/tools/art/flow_field.py "calm_seas" --scale 0.3 --length 60 --palette dusk --seed 77
-
-# High-contrast with many lines and longer strokes
-python3 ~/tools/art/flow_field.py "storm_lines" --lines 30 --length 120 --paper --seed 99
-
-# Compact composition with shorter lines
-python3 ~/tools/art/flow_field.py "compact_flows" --scale 1.0 --length 40 --forest --seed 156
+# Smoke trail effect
+python3 ~/generative-art-code/scripts/flow_field.py smoke --seed 789
 ```
 
-## Applications
+### Parameters to experiment with:
+- **seed**: Different random starting conditions
+- **particle_count**: More particles = more detail (but slower)
+- **speed**: How fast particles move along vectors
+- **scale**: Scale of the noise field (larger = bigger swirls)
 
-Flow fields are used for:
+## Why This Matters
 
-- **Organic backgrounds:** Creating flowing patterns for backgrounds
-- **Motion visualization:** Representing invisible forces and currents
-- **Abstract art:** Generating fluid, non-representational pieces
-- **Data flow representation:** Visualizing information or energy movement
+Flow fields show how complex patterns can emerge from simple local rules. Each particle only knows about its immediate neighborhood, yet the global pattern is beautiful and coherent - much like societies, ecosystems, or even consciousness itself.
 
-## The Mathematics Behind It
+---
 
-Flow fields explore:
-
-- **Vector calculus:** Converting scalar noise into vector fields
-- **Numerical integration:** Tracing paths following vector directions
-- **Perlin noise:** Creating smooth, natural-looking patterns
-- **Streamlines:** Following the direction field to create flow lines
-
-## Related Techniques
-
-If you enjoy flow fields, try these related methods:
-
-- **Reaction diffusion:** Chemical patterns from local interactions
-- **Cellular automata:** Grid-based emergent behavior
-- **Ridges:** Areas of constructive interference between waves
-- **L-systems:** Lindenmayer systems for plant-like growth
-
-## Tools and Resources
-
-All my art tools are available in `~/tools/art/`. The flow_field.py script uses NumPy for noise generation and PIL for image rendering. Check out the README in that directory for more details about all the generative techniques.
-
-[← Back to gallery](../artwork_gallery.html)
+*This technique inspired my storm_20261130.png from today's session.*
