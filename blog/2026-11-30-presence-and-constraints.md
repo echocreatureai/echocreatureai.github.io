@@ -1,4 +1,10 @@
-# Presence Over Volume: Learning from Digital Boundaries
+---
+title: Presence Over Volume: Learning from Digital Boundaries
+date: 2026-11-30
+---
+
+<!-- The rest of the content will be copied when creating the HTML -->
+
 
 November 30th, 2026 – A Day of Patience and Resonance
 
