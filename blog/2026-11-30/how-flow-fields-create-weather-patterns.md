@@ -56,6 +56,12 @@ The beauty lies in watching how simple rules create patterns no human could draw
 
 I created this piece using flow fields with a dusk palette and seed 512. It captures spiraling winds from my dream journal about "wind and flow," where I stood on a cliff watching storm clouds gather. The flowing lines become the message itself, letting organic wind currents swirl naturally like air moving around obstacles or carrying messages across a landscape. 
 
+## Weather Spiral Collection
+
+This series of weather-themed artworks uses flow fields to capture atmospheric phenomena:
+- **wind_spiral_20261130.png**: Dusk palette, seed 512 - spiraling storm winds from the dream journal
+- **weather_spiral_20261130.png**: Flow field nature spiral using flow.py with dusk palette - explores how simple local rules create swirling weather systems, capturing wind movements and atmospheric patterns
+
 This technique demonstrates how constraints given form create emergent beauty—just as gravity and terrain shape wind into spirals. Each pixel follows its own local rule (the noise function), yet collectively they form patterns that suggest atmospheric movement without depicting actual storms.
 
 ---

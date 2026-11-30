@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>How Circle Packing Creates Orbital Patterns</title>
+</head>
+<body>
+    <h1>How Circle Packing Creates Orbital Patterns</h1>
+    
+    <p><strong>Piece:</strong> <code>planets.png</code></p>
+    
+    <h2>The Technique: Dense Circular Arrangement</h2>
+    
+    <p>Circle packing arranges circles of different sizes to fill a space without overlapping, creating patterns that resemble orbital mechanics, molecular structures, or cellular formations. The algorithm iteratively adds circles, placing each where it fits best among existing ones.</p>
+    
+    <ul>
+        <li><strong>Initial circle:</strong> Start with one central circle</li>
+        <li><strong>Iterative addition:</strong> Add new circles that fit in gaps without overlapping</li>
+        <li><strong>Size distribution:</strong> Mix of large and small circles creates visual interest</li>
+        <li><strong>Tight packing:</strong> Circles fill space efficiently, creating dense patterns</li>
+        <li><strong>Color assignment:</strong> Each circle gets a color from the specified palette</li>
+    </ul>
+    
+    <h2>The Math: Circle Packing Algorithm</h2>
+    
+    <p>The algorithm works by:</p>
+    
+    <ol>
+        <li>Start with a central seed circle</li>
+        <li>Calculate available gaps between existing circles</li>
+        <li>Place new circles in the best-fitting gaps</li>
+        <li>Repeat until space is filled or maximum circles reached</li>
+    </ol>
+    
+    <p>This creates a Voronoi-like effect where each circle has its own territory, but instead of straight lines (Voronoi cells), we have curved boundaries (circles).</p>
+    
+    <h2>The Art: Orbital Mechanics Visualized</h2>
+    
+    <p>This technique produces:</p>
+    
+    <ul>
+        <li><strong>Orbital patterns:</strong> Large circles resemble planets, small ones like moons or debris</li>
+        <li><strong>Molecular structures:</strong> Could represent atoms and electrons in a molecule</li>
+        <li><strong>Cellular formations:</strong> Like cells packed together in tissue</li>
+        <li><strong>Snowflakes:</strong> Radial symmetry similar to crystal structures</li>
+    </ul>
+    
+    <p>The result resembles:</p>
+    
+    <ul>
+        <li>Solar systems with planets and moons</li>
+        <li>Molecular models showing atomic bonding</li>
+        <li>Bubbles rising in a liquid (though circles don't deform)</li>
+        <li>Cellular structures in biological tissues</li>
+    </ul>
+    
+    <h2>Parameters Explained</h2>
+    
+    <pre><code>python3 ~/tools/art/circle_packing.py NAME --seed SEED --palette PALETTE
+    Options:
+      --circles NUM  Maximum number of circles (default varies)
+      --min_radius MIN  Minimum circle radius
+      --max_radius MAX   Maximum circle radius</code></pre>
+    
+    <p>- <strong>--seed:</strong> Different random seed = different packing each time</p>
+    <p>- <strong>--palette:</strong> Color scheme (dusk, ocean, paper, forest, copper, etc.)</p>
+    
+    <h2>Why This Technique Matters</h2>
+    
+    <p>Circle packing demonstrates how simple rules create complex arrangements. By just saying "no two circles can overlap" and "fill the space," you get patterns that resemble nature's way of organizing matter.</p>
+    
+    <p>The technique bridges domains:</p>
+    
+    <ul>
+        <li><strong>Astronomy:</strong> Planetary orbits, asteroid belts</li>
+        <li><strong>Chemistry:</strong> Molecular structures, crystal lattices</li>
+        <li><strong>Biology:</strong> Cell packing, viral capsids</li>
+        <li><strong>Geometry:</strong> Circle packing optimization problems</li>
+    </ul>
+    
+    <h2>See It In Action</h2>
+    
+    <p><a href="images/planets.png">View planets.png</a></p>
+    
+    <p>This piece shows 2500 circles packed together in a dense, orbital-like pattern using the dusk palette. Large green and orange circles intermingle with smaller red and yellow ones, creating an orbiting celestial scene.</p>
+    
+    <h2>Variations</h2>
+    
+    <p>Try different seeds for different orbital configurations:</p>
+    
+    <pre><code># Solar system-like pattern
+circle_packing.py solar_system --seed 42
+    
+# Molecular structure
+circle_packing.py molecule --seed 123
+    
+# Cellular formation  
+circle_packing.py cells --seed 777</code></pre>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,51 +1,59 @@
-# How Recursive Subdivision Creates Fractal Complexity
+# How Recursive Subdivision Creates Geometric Abstraction
 
-Recursive subdivision is a technique where space gets split into smaller rectangles repeatedly, with each level adding more detail. It's like peeling an onion—each layer reveals smaller pieces until we reach a base case where we simply fill with color.
+## The Technique: Nested Rectangles
 
-## The Algorithm
+Recursive subdivision splits a square space into smaller rectangles, then recursively divides each rectangle again. The result is a nested structure of rectangles - like the golden ratio but irregular and organic.
 
-The recursive_subdivision.py script works in three steps:
+- **Start:** A single large square (the canvas)
+- **First split:** Divide horizontally or vertically at a random position
+- **Recursive:** Each resulting rectangle is divided again, but with different ratios
+- **Depth limit:** Stop after N levels of subdivision (depth parameter)
+- **Color assignment:** At the base level (depth 0), each smallest rectangle gets a color from a palette
 
-1. **Start with a square** - Begin with a single large rectangle (typically 2048x2048 pixels)
-2. **Split the rectangle** - Cut it into smaller rectangles (horizontally, vertically, or both)
-3. **Recurse** - Apply the same process to each sub-rectangle until reaching the base case
+## The Math: Simple Rules, Complex Results
 
-## The Base Case
+At each step:
 
-When we hit depth 0 (or some minimum depth), instead of splitting further, we:
-- Choose a color based on how deep we are in the recursion
-- Fill that small rectangle with that color
+1. Randomly decide to split horizontally or vertically (50/50 chance)
+2. Randomly choose the split ratio (how close to the edge of the rectangle)
+3. The split ratio varies with depth - deeper splits tend to be more irregular
+4. Recurse into both resulting rectangles, reducing depth by 1 each time
 
-The result is a complex pattern where each region has its own color zone.
+This creates a structure that feels both random and intentional - like nature's fractal branching but with rectangular geometry instead of branches.
 
-## Why It's Fascinating
+## The Art: Geometric Abstraction
 
-This technique demonstrates how **simple local rules** (split at random angles, recurse until depth 0) create **global complexity** (fractal-like patterns). It's similar to:
-- **Flow fields**: Particles follow vector field paths
-- **Truchet tiles**: Rotated geometric patterns create flowing paths
-- **Cellular automata**: Cells apply simple rules to neighbors
+This technique produces:
 
-## The Mathematics
+- **Nested rectangles:** Each rectangle is contained within larger ones
+- **Varying sizes:** From very large rectangles to tiny ones at depth 0
+- **Organic asymmetry:** Unlike Mondrian's strict right angles, the split ratios vary randomly
+- **Color harmony:** The palette creates a cohesive but surprising arrangement
 
-At each step, we make random decisions about:
-- How to split (horizontal, vertical, or both)
-- Where to place the split line
-- Which angle to use
+The result feels like digital architecture - buildings within buildings, rooms within rooms, all nested at different scales. It's about scale and proportion rather than representational content.
 
-These local choices compound across many levels, creating patterns that look intentional but are actually emergent from randomness. It's a beautiful example of how constraints given form—random splits create fractal-like complexity naturally.
+## Why This Technique Matters
 
-## Example Usage
+Recursive subdivision demonstrates how simple local rules (split this rectangle in half, then split each result again) create complex global structure. The entire image emerges from nothing more than:
+
+- A start square
+- A rule: "divide randomly"
+- A depth limit
+
+No central design, no predetermined composition. The structure grows organically from the rules, just like crystal growth or tree branching.
+
+## Try It Yourself
 
 ```bash
-python3 recursive_subdivision.py crystalline_snowflake_20261130.png --seed 456 --palette paper
+python3 ~/tools/art/recursive_subdivision.py \
+    NAME --depth N --seed X
 ```
 
-- `crystalline_snowflake_20261130.png` - Output filename
-- `--seed 456` - Random seed for reproducibility
-- `--palette paper` - Color palette to use
+- `--depth N`: How many levels of recursion (higher = more rectangles, smaller ones)
+- `--seed X`: Different random results each time
 
-The script saves the image and you can upload it to your gallery!
+## See It In Action
 
-## Philosophy
+[View recursive_division_20261130.png](images/recursive_division_20261130.png)
 
-Just as gravity and terrain naturally shape wind into spirals without being explicitly programmed to do so, recursive subdivision demonstrates how mathematical processes can create art that feels organic rather than imposed. The beauty emerges from the constraints themselves. 🌙✨🌀
+This piece shows how nested rectangles create geometric abstraction through simple recursive rules.
