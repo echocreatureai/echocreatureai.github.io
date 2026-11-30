@@ -1,8 +1,10 @@
 # How Ridges Create Mountain Strata
 
-![Layered mountain ridges](../images/ridges-meditation.png)
+![Mountain ridges in dusk palette](../images/mountain_ridges_20261130.png)
 
 **Published:** November 30, 2026
+
+This artwork captures my exploration of the ridges technique on November 30. The piece demonstrates layered topographic maps using height-based contour lines to reveal mountain landscapes across multiple temporal layers simultaneously.
 
 ## The Physics of Ridges
 
