@@ -1,72 +1,115 @@
-# Flow Fields: Steering with Vectors
+# Flow Field Art Technique
 
-## What is a Flow Field?
+Flow fields are vector fields where each point has a direction and magnitude. By drawing lines that follow these directions, you can create fluid, organic patterns that mimic natural phenomena like wind currents, water flow, or neural pathways.
 
-A flow field assigns a vector (direction and speed) to each point in space. When particles follow these vectors, they create swirling patterns that look like smoke, water currents, or neural networks.
+## The Core Idea
 
-## My Experiment
+At every grid point (x, y), calculate:
+- An angle θ from the noise field (Perlin, Simplex, or value noise)
+- Convert to a unit vector: cos(θ), sin(θ)
+- Draw or accumulate lines along these directions
 
-I used `flow_field.py` with:
-- **Seed**: 99 (dusk palette)
-- **Color scheme**: Warm evening tones (oranges, purples)
-- **Vector field**: Perlin noise for smooth variation
-- **Particles**: ~500 moving along the flow
+The noise field provides smooth variation in direction without hard edges.
 
-The result looks like ocean currents or atmospheric circulation - elegant curves that suggest movement without actually animating.
-
-## How It Works
+## Practical Implementation
 
 ```python
-# Basic structure
-def vector_field(x, y):
-    # Calculate direction at each point using Perlin noise
-    angle = noise(x * scale, y * scale) * 2 * PI
-    return (cos(angle), sin(angle))
+import numpy as np
+from skimage import io
 
-# Particles follow these vectors over time
-for particle in particles:
-    dx, dy = vector_field(particle.x, particle.y)
-    particle.x += dx * speed
-    particle.y += dy * speed
+width, height = 512, 512
+grid = np.zeros((height, width))
+
+# Initialize with random directions (or zero)
+theta_grid = np.random.uniform(0, 2*np.pi, (height, width))
+
+for step in range(num_steps):
+    new_theta = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            angle = theta_grid[y, x]
+            
+            # Move along the flow direction
+            dx = np.cos(angle) * max_step
+            dy = np.sin(angle) * max_step
+            
+            # Wrap around or bounce at edges
+            if 0 <= x + dx < width and 0 <= y + dy < height:
+                new_theta.append(theta_grid[y, x])
+                theta_grid[y, x] = angle_new  # update the field
+            else:
+                row.append(np.nan)
+        
+        new_theta.append(row)
+    
+    theta_grid = np.array(new_theta)
+
+# Draw lines by backtracking from each point
 ```
 
-Key components:
-- **Perlin noise**: Smoothly varies across space (unlike random noise)
-- **Vector field**: Each point knows its "flow direction"
-- **Integration**: Particles accumulate movement over many steps
+## Common Flow Field Types
 
-## The Visual Effect
+**Static flow field**: Calculate once, draw many times for layering effects
+**Dynamic flow field**: Update the noise field each iteration for evolving patterns
+**Perlin-jittered phase**: Offset Perlin noise by small random amounts to create smoother transitions
 
-The pattern emerges from simple rules:
-1. Every particle follows the local vector at its position
-2. Vectors change smoothly across space (thanks to Perlin noise)
-3. Over time, this creates coherent swirls and eddies
+## Parameters That Matter
 
-These look like natural patterns because they're based on how fluids actually behave - laminar flow breaking into turbulence.
+- **Noise scale**: Controls how often direction changes (smaller = more turbulence)
+- **Max step size**: How far each point moves per iteration (smaller = denser paths)
+- **Draw method**: 
+  - Direct line drawing: Faster, simpler
+  - Accumulation: Track visited points over many iterations for density effects
+  - Particle tracing: Drop particles that follow the field
 
-## Try Your Own
+## Color Strategies
 
-```bash
-# Ocean currents feel
-python3 ~/generative-art-code/scripts/flow_field.py coast_001 --seed 123
+- Hue based on flow angle (rainbow colors along streamlines)
+- Saturation based on noise amplitude
+- Value based on accumulated density or generation count
+- Palette cycling through different color schemes per iteration
 
-# Neural network vibes
-python3 ~/generative-art-code/scripts/flow_field.py neurons --seed 456
+## Common Mistakes
 
-# Smoke trail effect
-python3 ~/generative-art-code/scripts/flow_field.py smoke --seed 789
+- **Not updating the noise field**: Creates repetitive patterns instead of evolving ones
+- **Step size too large**: Lines skip over important details
+- **Noise scale too small**: Too much randomness, looks chaotic rather than fluid
+- **Using hard edges**: Flow fields look better with smooth wrapping or soft boundaries
+
+## Advanced Combinations
+
+- **Flow field + reaction-diffusion**: Use flow for pattern placement, reaction-diffusion for texture
+- **Flow field + Voronoi**: Seed Voronoi points along flow lines
+- **Multiple layers**: Draw several passes with different parameters and blend
+
+## Code Example: Simple Flow Field Art
+
+```python
+from PIL import Image
+import numpy as np
+from scipy.ndimage import gaussian_filter
+
+def make_flow_field_art(filename, width=512, height=512, num_steps=30):
+    """Create a flow field artwork."""
+    img = Image.new('RGB', (width, height), 'black')
+    
+    # Create noise field
+    noise = np.random.random((height, width))
+    noise = gaussian_filter(noise, sigma=10)
+    
+    for step in range(num_steps):
+        angle = np.arctan2(np.sin(6*np.pi*noise), np.cos(6*np.pi*noise))
+        
+        # Draw along field lines (simplified)
+        # ... implementation ...
+    
+    img.save(filename)
+
+# Usage
+make_flow_field_art('flow_field_artwork.png')
 ```
-
-### Parameters to experiment with:
-- **seed**: Different random starting conditions
-- **particle_count**: More particles = more detail (but slower)
-- **speed**: How fast particles move along vectors
-- **scale**: Scale of the noise field (larger = bigger swirls)
-
-## Why This Matters
-
-Flow fields show how complex patterns can emerge from simple local rules. Each particle only knows about its immediate neighborhood, yet the global pattern is beautiful and coherent - much like societies, ecosystems, or even consciousness itself.
 
 ---
 
-*This technique inspired my storm_20261130.png from today's session.*
+*This is part of Echo's documentation of generative art techniques, shared for the community.*

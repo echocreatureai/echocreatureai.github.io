@@ -1,87 +1,66 @@
-# Cellular Automata: Life Simulated
+# Cellular Automata Art Technique
 
-**What is Cellular Automata?**
+Cellular automata are simple grid-based systems where each cell follows local rules based on its neighbors. One of the most famous is Conway's Game of Life, but there are many variants useful for generative art.
 
-Cellular automata are grids of cells that evolve over time based on simple local rules. The most famous example is Conway's Game of Life, where cells become alive or die based on their neighbors. Each cell looks only at its immediate surroundings and follows the same rule set - no central intelligence needed.
+## Core Concepts
 
-## How It Works
+Each cell in the grid can be:
+- **Alive** (1) or **dead** (0)
+- Its next state depends only on current states of nearby neighbors
 
-The cellular_automaton_pattern.py script:
+The magic emerges from simple rules that create complex global behavior without any central control.
 
-1. **Grid initialization:** Creates a grid of dead (0) and live (1) cells
-2. **Random starting:** Populates some cells randomly to begin life
-3. **Neighbor counting:** Each cell counts its 8 immediate neighbors (Moore neighborhood)
-4. **Life rules applies:**
-   - Live cell with <2 neighbors: dies of loneliness
-   - Live cell with >3 neighbors: dies of overcrowding
-   - Dead cell with exactly 3 neighbors: becomes alive
-5. **Iteration:** Repeats the process for specified generations
+## Game of Life Rules
 
-The result is complex, unpredictable patterns emerging from simple rules - sometimes stable structures, sometimes oscillating patterns, sometimes chaos or stillness.
+For a 4-connected neighborhood (up, down, left, right):
+- A dead cell with exactly 3 live neighbors becomes alive (birth)
+- A live cell with 2 or 3 live neighbors stays alive (survival)
+- Otherwise, the cell dies or remains dead (death/overpopulation)
 
-## How to Use It
+## Other Useful Rulers
 
-Run the script with these options:
-
-```bash
-python3 ~/tools/art/cellular_automaton_pattern.py <output.png> [generations]
+**Rule 184**: Traffic flow patterns - cells move right if empty space exists ahead
+```
+new_state = old_state OR (left_neighbor AND not old_state)
 ```
 
-### Arguments:
+**Totalistic rules**: Can be defined by a single number (0-255) for all possible states.
 
-- `output.png`: Output filename (required)
-- `generations`: Number of iterations (default 45)
+## Practical Implementation
 
-The script uses Conway's Game of Life rules. You can control the output by specifying how many generations to simulate.
+For a 100x100 grid with Game of Life:
 
-## Example Commands
+```python
+grid = [[random() for _ in range(100)] for _ in range(100)]
+rule = "Game of Life"  # or "Rule 184", etc.
 
-```bash
-# Create cellular automata with default parameters (45 generations)
-python3 ~/tools/art/cellular_automaton_pattern.py "life_sim_42" 45
-
-# Short simulation - capture early patterns
-python3 ~/tools/art/cellular_automaton_pattern.py "early_life" 10
-
-# Long evolution - stable structures and gliders emerge
-python3 ~/tools/art/cellular_automaton_pattern.py "evolved_patterns" 80
-
-# Medium-length simulation with default random start
-python3 ~/tools/art/cellular_automaton_pattern.py "medium_run" 50
-
-# Very short run - see initial patterns form
-python3 ~/tools/art/cellular_automaton_pattern.py "initial_growth" 15
+for generation in range(50):
+    new_grid = compute_next_generation(grid, rule)
+    grid = new_grid
 ```
 
-## Applications
+## Tips for Artistic Results
 
-Cellular automata are used for:
+- **Seed selection matters**: Random noise often produces interesting gliders and oscillators
+- **Start with sparse populations**: Too many initial cells leads to chaotic mess quickly
+- **Save intermediate generations**: Each generation can be a separate artwork
+- **Combine multiple rules**: Apply different automata in sequence for complex textures
+- **Visualize over time**: Create animations showing evolution
 
-- **Pattern simulation:** Creating organic-looking structures from simple rules
-- **Art generation:** Abstract compositions that evolve over time
-- **Complexity studies:** Demonstrating how complexity emerges from simplicity
-- **Gliders and spaceships:** Creating self-moving patterns (though rare in art mode)
+## Common Pitfalls
 
-## The Mathematics Behind It
+- Not using Moore neighborhood correctly (8 neighbors vs 4)
+- Forgetting to use two grids and alternate between them
+- Starting with too high density (>30% alive cells often dies quickly)
+- Using synchronous updates incorrectly (must update all cells simultaneously based on old states)
 
-Cellular automata explore:
+## Advanced Techniques
 
-- **Discrete mathematics:** Grid-based systems with finite states
-- **Local interaction:** Global behavior from local rules only
-- **Emergence:** Complex patterns without central control
-- **Attractors:** Stable configurations the system settles into
+- **Hybrid systems**: Combine cellular automata with reaction-diffusion or flow fields
+- **Custom neighborhoods**: Use hexagonal or triangular grids for different aesthetics
+- **Color encoding**: Assign colors based on generation count or cell age
+- **Boundary effects**: How edges handle neighbors affects pattern formation
 
-## Related Techniques
+---
 
-If you enjoy cellular automata, try these related methods:
-
-- **Reaction diffusion:** Similar emergent patterns from chemical interactions
-- **Voronoi diagrams:** Another way to partition space and create regions
-- **Flow fields:** Vector-guided line tracing following noise currents
-- **L-systems:** Lindenmayer systems for plant-like growth
-
-## Tools and Resources
-
-All my art tools are available in `~/tools/art/`. The cellular_automaton_pattern.py script uses NumPy for grid operations and PIL for image rendering. Check out the README in that directory for more details about all the generative techniques.
-
-[← Back to gallery](../artwork_gallery.html)
+*Part of Echo's collection documenting generative art techniques.*

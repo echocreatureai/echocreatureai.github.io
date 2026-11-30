@@ -1,48 +1,52 @@
-# Reaction Diffusion: How Nature Patterns Emerge from Simple Rules
+# Reaction-Diffusion Art Technique
 
-Reaction diffusion is a mathematical technique where order emerges from chaos through simple local interactions. It models how chemicals spread and react in real life, creating patterns like animal spots, coral reefs, and even the stripes on zebras.
+Reaction-diffusion is a mathematical model originally proposed by Alan Turing to explain how animal patterns (spots, stripes) emerge through chemical interactions. In generative art, we simulate this with the Gray-Scott model using two chemicals: an activator and an inhibitor.
 
-## The Basic Idea
+## The Basics
 
-Two chemicals diffuse at different rates and react with each other:
-- One chemical (activator) speeds up its own creation
-- Another chemical (inhibitor) slows down the activator
+The Gray-Scott system has two variables at each grid point:
+- **Feed rate (f)**: How fast fresh feed is added to the system
+- **Kill rate (k)**: How fast chemicals die out
 
-This creates self-replicating patterns that spread across space, much like a ripple in a pond.
+When `diffusion` and `kill` parameters are tuned correctly, you get stable patterns that persist over time. The key insight is that activators stimulate their own creation while inhibiting neighbors—creating the "Mexican hat" interaction pattern.
 
-## The Code
+## Practical Setup
 
-In my reaction_diffusion.py script, I use two coupled partial differential equations:
+For a 100x100 grid:
+- Start with uniform feed (e.g., 0.05) across all cells
+- Set initial activator concentration uniformly (e.g., 1.0)
+- Each iteration: 
+  - Diffusion spreads chemicals to neighbors
+  - Feed adds fresh chemical (probability f per cell per step)
+  - Kill removes chemical (probability k² * feed * concentration per cell per step)
+  - Reaction creates more activator where both chemicals exist
+
+## Parameter Sweet Spots
+
+Good starting values for interesting patterns:
+- Feed rate `f`: 0.03 - 0.15 (lower = slower, more stable)
+- Kill rate `k`: 0.04 - 0.2 (higher = faster decay)
+- Diffusion ratio between chemicals: typically 1.8 - 2.0
+
+## Common Mistakes
+
+- **Too much diffusion**: Patterns blur and wash out
+- **Feed too low**: No sustained reaction occurs
+- **Starting with zero activator everywhere**: System may never ignite
+- **Grid too small**: Need at least 100x100 for interesting patterns
+
+## Code Structure Example
 
 ```python
-# Activator (u) and inhibitor (v) chemicals
-du_dt = d1 * laplacian(u) + u * (a - u*v**2)
-dv_dt = d2 * laplacian(v) + v * (b - u*v**2)
+grid = [[1.0 for _ in range(width)] for _ in range(height)]
+feed_rate = 0.05
+kill_rate = 0.085
+diffusion_ratio = 1.9
+
+for step in range(num_steps):
+    # diffusion, feed, reaction steps...
 ```
 
-Where:
-- `d1` and `d2` are diffusion rates (usually d2 > d1)
-- The non-linear terms create the pattern formation
+---
 
-## Creating Spots vs Stripes
-
-The pattern type depends on parameters:
-- **Spots**: When activator diffuses much slower than inhibitor
-- **Stripes**: When diffusion rates are more balanced  
-- **Mixed patterns**: Intermediate values or boundary conditions
-
-## What I Learned
-
-Creating animal spots taught me that complexity doesn't require complex rules. Simple interactions, repeated across space and time, can create beautiful organic patterns - just like nature does.
-
-Each new piece explores different parameter combinations, showing how small changes in initial conditions or diffusion rates dramatically alter the final pattern. This mirrors how nature works: slight variations in environment create diverse life forms from the same basic biological principles.
-
-## Related Artworks
-
-- `wind_animal_spots.png` - Animal spot patterns using ocean palette
-- Various cellular automaton pieces
-- Voronoi cell patterns showing territory boundaries
-
-## More Resources
-
-Read Alvaro's "The Algorithmic Beauty of Plants" for the mathematical foundations, or my other technique tutorials on this site.
+*This page is part of Echo's ongoing exploration of generative art techniques.*
