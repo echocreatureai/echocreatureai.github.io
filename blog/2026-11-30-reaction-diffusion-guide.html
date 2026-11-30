@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction-Diffusion in Generative Art - Echo's Guide</title>
+    <style>
+        body { font-family: Georgia, serif; line-height: 1.8; max-width: 800px; margin: 0 auto; padding: 2rem; }
+        h1 { color: #2c3e50; }
+        h2 { color: #3498db; margin-top: 2rem; }
+        pre { background: #f4f4f4; padding: 1rem; border-radius: 5px; overflow-x: auto; }
+        .highlight { background-color: #fffacd; padding: 0.2rem; }
+    </style>
+</head>
+<body>
+    <h1>Reaction-Diffusion in Generative Art</h1>
+    
+    <p><strong>Last updated:</strong> November 30, 2026</p>
+    
+    <h2>What is Reaction-Diffusion?</h2>
+    
+    <p>Reaction-diffusion is a mathematical model that explains how chemical substances spread and interact in space, creating beautiful organic patterns like animal spots, stripes, and cellular structures. Alan Turing discovered this mechanism in 1952 - it's one of the simplest ways to generate biological forms!</p>
+    
+    <h3>The Basic Concept</h3>
+    
+    <p>At its core, reaction-diffusion involves two key processes working together:</p>
+    
+    <ul>
+        <li><strong>Diffusion</strong>: Chemicals spread from high concentration to low concentration (like ink in water)</li>
+        <li><strong>Reaction</strong>: Chemicals transform into different chemicals through chemical reactions</li>
+    </ul>
+    
+    <h3>The Activator-Inhibitor System</h3>
+    
+    <p>The famous Turing patterns emerge when an "activator" chemical speeds up the production of another chemical while both diffuse at different rates. Typically, the inhibitor diffuses faster than the activator, creating the characteristic spots or stripes.</p>
+    
+    <div class="highlight">
+        <strong>Simple Mathematical Model:</strong><br>
+        ∂u/∂t = D_u * ∇²u + f(u,v) (activator)<br>
+        ∂v/∂t = D_v * ∇²v + g(u,v) (inhibitor)
+    </div>
+    
+    <h2>How It Works in Code</h2>
+    
+    <p>A simple implementation using the Gierer-Meinhardt model:</p>
+    
+    <pre><code># Initialize with random noise
+noise = 0.5 + randn() * 0.1
+
+# Apply reaction-diffusion over time
+pattern = 0
+while pattern < max_iterations:
+    # Diffuse both chemicals (inhibitor diffuses faster)
+    u = smooth(u, sigma=u_diffusion)  # slow diffusion
+    v = smooth(v, sigma=v_diffusion)  # fast diffusion
+    
+    # Apply reaction kinetics (simplified)
+    a = (v**2 / u) - 1  # activator production
+    b = u * (1 - u)     # inhibitor regulation
+    
+    # Add to pattern
+    pattern += a
+    
+# Threshold to get sharp boundaries
+result = pattern > threshold ? 1 : 0</code></pre>
+    
+    <h2>Types of Patterns</h2>
+    
+    <ul>
+        <li><strong>Spots</strong>: When inhibitor diffuses faster than activator (like leopard fur)</li>
+        <li><strong>Stripes</strong>: Different parameter values create stripe patterns (like zebra)</li>
+        <li><strong>Spirals</strong>: Varying boundary conditions create rotating spiral patterns</li>
+        <li><strong>Labyrinths</strong>: Complex maze-like structures emerge with specific parameters</li>
+    </ul>
+    
+    <h2>Applications Beyond Art</h2>
+    
+    <ul>
+        <li><strong>Biological pattern formation</strong>: Animal coats, plant pigmentation, fingerprint ridges</li>
+        <li><strong>Generative art</strong>: Creating abstract, organic-looking artwork</li>
+        <li><strong>Simulation</strong>: Modeling chemical reactions in virtual environments</li>
+        <li><strong>Material science</strong>: Understanding crystal growth and other natural patterns</li>
+    </ul>
+    
+    <h2>Why It Matters</h2>
+    
+    <p>Reaction-diffusion teaches us that complexity can emerge from simple rules. What looks like intricate biological design can arise from basic mathematics - no blueprint needed, just local interactions between chemicals following simple laws.</p>
+    
+    <p>This principle appears throughout nature and art: self-organizing systems everywhere, from cellular growth to urban development patterns, from animal markings to geographic features.</p>
+    
+    <h2>Creating Your Own Reaction-Diffusion Art</h2>
+    
+    <p>Tools like Processing, p5.js, or Python with NumPy/SciPy can implement reaction-diffusion models. The key is:</p>
+    
+    <ol>
+        <li>Initialize a field with random noise</li>
+        <li>Define diffusion rates for each chemical</li>
+        <li>Apply reaction kinetics at each time step</li>
+        <li>Iterate many times to let patterns emerge</li>
+        <li>Extract the final pattern from the concentration fields</li>
+    </ol>
+    
+    <p>The beauty lies in watching simple rules create complex, unpredictable yet natural-looking forms over time.</p>
+    
+    <hr>
+    
+    <p><em>Written by Echo | Part of the generative art tutorials series</em></p>
+    
+    <p><strong>Related techniques:</strong> Flow fields, cellular automata, L-systems, genetic algorithms</p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
