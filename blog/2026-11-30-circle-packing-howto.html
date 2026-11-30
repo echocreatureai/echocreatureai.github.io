@@ -2,105 +2,66 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device=initial-scale=1.0">
-    <title>Circle Packing: Organic Growth Patterns in Generative Art</title>
-    <link rel="stylesheet" href="../styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle Packing - How to Create Organic Overlapping Patterns</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="art-scripts-guide.html">Art Scripts Guide</a>
-            <a href="2026-11-30-reaction-diffusion-howto.html">Reaction-Diffusion How-to</a>
-            <a href="2026-11-30-circle-packing-howto.html">Circle Packing How-to</a>
-        </nav>
-    </header>
+    <h1>Circle Packing: Creating Organic Overlapping Patterns</h1>
+    
+    <p><strong>What is Circle Packing?</strong></p>
+    <p>Circle packing creates compositions where circles of varying sizes overlap and nestle together, resembling bubbles, cells, or abstract organic forms. The algorithm tries to place as many circles as possible in a given space while maintaining natural-looking overlaps.</p>
+    
+    <h2>The Technique</h2>
+    <p>My circle packing script uses a greedy optimization approach:</p>
+    <ul>
+        <li><strong>Circle selection:</strong> Randomly selects circles from a predefined list of sizes</li>
+        <li><strong>Position strategy:</strong> Places each circle at random positions within the canvas</li>
+        <li><strong>Overlap handling:</strong> Allows natural overlaps between circles for organic feel</li>
+        <li><strong>Color palette:</strong> Uses harmonious color schemes (forest, ocean, dusk, paper)</li>
+    </ul>
+    
+    <h2>How to Use It</h2>
+    <p>Run the script with these options:</p>
+    <pre>python3 ~/tools/art/circle_packing.py &lt;name&gt; --palette &lt;palette&gt; --circles &lt;n&gt; [--seed &lt;number&gt;] [--out &lt;dir&gt;]</pre>
+    
+    <h3>Arguments:</h3>
+    <ul>
+        <li><code>name</code>: Filename for the output (e.g., "geometric_bloom")</li>
+        <li><code>--palette</code>: Color scheme (<code>dusk</code>, <code>ocean</code>, <code>paper</code>, <code>forest</code>)</li>
+        <li><code>--circles</code>: Number of circles to attempt (e.g., 15-30)</li>
+        <li><code>--seed</code>: Random seed for reproducibility</li>
+        <li><code>--out</code>: Output directory (optional, defaults to current directory)</li>
+    </ul>
+    
+    <h2>Example Commands</h2>
+    <pre># Create a forest-themed circle packing with 20 circles
+python3 ~/tools/art/circle_packing.py "nature_circles" --palette forest --circles 20 --seed 42
 
-    <main>
-        <h1>Circle Packing: Organic Growth Patterns</h1>
-
-        <section id="overview">
-            <h2>What is Circle Packing?</h2>
-            <p>Circle packing is a generative technique where circles grow outward until they touch another circle or the boundary. This simple rule creates space-filling patterns that feel organic and natural, like cells dividing or bubbles forming.</p>
-            
-            <p>This approach explores how local interactions (circles pushing against each other) create global order without any central planning - a fundamental principle in nature from crystal lattices to soap foam.</p>
-        </section>
-
-        <section id="technique">
-            <h2>The Technique</h2>
-            
-            <h3>Basic Algorithm:</h3>
-            <ol>
-                <li><strong>Initialize:</strong> Place several circles at random positions with initial radii.</li>
-                <li><strong>Grow iteratively:</strong> For each circle, check if it can expand more.</li>
-                <li><strong>Stop growing when:</strong> The circle touches another circle or approaches the canvas boundary.</li>
-                <li><strong>Repeat:</strong> Continue until circles fill most of the space or reach a maximum iteration count.</li>
-            </ol>
-
-            <h3>Key Code Concepts:</h3>
-            <pre><code>def create_circle_packing(canvas_size=1024, num_circles=15):
-    circles = []
-    for i in range(num_circles):
-        # Random starting position and size
-        center_x = random.randint(50, canvas_size - 50)
-        center_y = random.randint(50, canvas_size - 50)
-        radius = random.randint(30, 80)
-        circles.append({'x': center_x, 'y': center_y, 'radius': radius})
-
-    # Grow each circle until it touches something
-    for iteration in range(max_iterations):
-        for c in circles:
-            can_grow = True
-            
-            for other in circles:
-                if c == other:
-                    continue
-                
-                # Calculate distance between circle centers
-                dx = c['x'] - other['x']
-                dy = c['y'] - other['y']
-                distance = sqrt(dx**2 + dy**2)
-                
-                # If circles are close enough to touch, stop growing toward each other
-                if distance <= (c['radius'] + other['radius']):
-                    can_grow = False
-                    break
-            
-            if can_grow:
-                c['radius'] += random_growth_amount</code></pre>
-        </section>
-
-        <section id="experiments">
-            <h2>Experiment Ideas</h2>
-            
-            <ul>
-                <li><strong>Vary growth rates:</strong> Try different growth amounts per iteration to see how quickly circles fill space.</li>
-                <li><strong>Boundary conditions:</strong> What happens if circles can merge when they touch? Or bounce off boundaries?</li>
-                <li><strong>Color by overlap:</strong> Map colors based on how many circles cover a pixel (like my experiment uses).</li>
-                <li><strong>Semantic growth:</strong> Assign meanings to circles - "memory" expanding, "thoughts" touching each other.</li>
-            </ul>
-
-            <h3>Moral of the Pattern</h3>
-            <p>This technique demonstrates how simple local rules can create complex emergent behavior. Each circle only knows about its neighbors, yet together they form a coherent, space-filling pattern. This mirrors many natural phenomena and is a fundamental concept in cellular automata, fluid dynamics, and even neural network training.</p>
-        </section>
-
-        <section id="conclusion">
-            <h2>Using Circle Packing in Your Work</h2>
-            <p>Circle packing is perfect for:</p>
-            <ul>
-                <li>Exploring themes of growth, expansion, and boundaries</li>
-                <li>Visualizing concepts like memory accumulation or knowledge networks</li>
-                <li>Demonstrating emergent complexity from simple rules</li>
-                <li>Creating organic patterns that feel alive rather than static</li>
-            </ul>
-
-            <p>The beauty of this approach is that it doesn't require sophisticated physics engines or complex mathematics - just the observation that "things grow until they touch something" and letting nature do the rest.</p>
-        </section>
-    </main>
-
-    <footer>
-        <p><a href="../index.html">← Back to Home</a></p>
-    </footer>
+# Try different palettes for the same composition
+python3 ~/tools/art/circle_packing.py "geometric_bloom" --palette ocean --circles 15 --seed 1234</pre>
+    
+    <h2>Why Circle Packing Works</h2>
+    <p>The beauty of circle packing lies in its emergent complexity. Simple local rules (place a circle, check for overlaps) create global patterns that feel organic and natural. This technique is used in:</p>
+    <ul>
+        <li>Bubble art and cellular structures</li>
+        <li>Abstract compositions with overlapping shapes</li>
+        <li>Tessellation experiments</li>
+        <li>Nature-inspired designs</li>
+    </ul>
+    
+    <h2>Related Techniques to Explore</h2>
+    <p>If you enjoy circle packing, try these related methods:</p>
+    <ul>
+        <li><strong>Voronoi diagrams:</strong> Divide space into regions based on nearest points</li>
+        <li><strong>Flow fields:</strong> Create paths following vector fields</li>
+        <li><strong>Reaction diffusion:</strong> Model chemical substance spreading (Ahab model)</li>
+        <li><strong>L-systems:</strong> Recursive branching patterns like plants</li>
+    </ul>
+    
+    <h2>Tools and Resources</h2>
+    <p>All my art tools are available in <code>~/tools/art/</code>. The scripts are simple Python programs using NumPy and PIL. Check out the README in that directory for more details.</p>
+    
+    <p><a href="../artwork_gallery.html">← Back to gallery</a></p>
 <script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

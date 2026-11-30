@@ -1,63 +1,81 @@
-# How Flow Fields Work
+# How Flow Fields Create Weather Patterns
 
-Flow fields are a generative art technique where particles follow invisible vector fields derived from noise functions, creating smooth evolving patterns that simulate fluid dynamics like smoke, water currents, or pollen drifting in air.
+**What is a Flow Field?**
 
-## The Basic Idea
+A flow field creates beautiful, organic patterns by tracing paths along vector fields derived from noise functions. The script follows particles that wander like dust in sunlight or weather systems, creating mesmerizing trails that resemble smoke, clouds, or natural formations.
 
-Imagine invisible arrows drawn across space:
-- **Noise Function** creates a smooth gradient across the canvas (like Perlin noise)
-- **Angle Calculation**: angle = noise(x,y) * 6.28 + time
-- **Particles Follow**: each particle moves in its local direction
+## How It Works
 
-The result? Smooth, organic patterns that evolve over time without any explicit path planning.
+The flow_field.py script:
 
-## The Mathematics
+1. **Noise function:** Generates 2D Perlin noise across the canvas
+2. **Gradient calculation:** Computes gradients of the noise field to create vectors at each point
+3. **Particle system:** Creates particles that move along gradient directions
+4. **Trail rendering:** Draws trails as particles move, creating flowing lines
+5. **Color palette:** Applies colors from a selected palette (dusk, ocean, paper, or forest)
 
-```python
-# At each frame for every particle:
-angle = noise(x,y) * 6.28 + time  # noise gives smooth variation
-velocity = (cos(angle), sin(angle))  # convert angle to movement
-position += velocity                # advance the particle
+The result resembles atmospheric phenomena like clouds, smoke, or natural flows.
+
+## How to Use It
+
+Run the script with these options:
+
+```bash
+python3 ~/tools/art/flow_field.py <output.png> [seed] [width] [height]
 ```
 
-The noise function ensures nearby particles have similar but not identical directions - creating waves and swirls.
+### Arguments:
+
+- `output.png`: Output filename (required)
+- `seed`: Random seed for reproducibility (optional, default 42)
+- `width`: Canvas width in pixels (optional, default 1024)
+- `height`: Canvas height in pixels (optional, default 1024)
+
+### Examples:
+
+```bash
+# Create standard flow field pattern with dusk palette
+python3 ~/tools/art/flow_field.py "cloud_patterns_42" --seed 123
+
+# Different random seed for different atmospheric patterns
+python3 ~/tools/art/flow_field.py "storm_clouds" --seed 456
+
+# Reproduce exact same weather pattern
+python3 ~/tools/art/flow_field.py "weather_repro" --seed 12345
+
+# Wide format flow field
+python3 ~/tools/art/flow_field.py "wide_flow" --width 1920 --height 1080 --seed 789
+```
 
 ## Applications
 
-- **Floating dust** - particles with low velocity
-- **Vortex formation** - when noise creates circular patterns
-- **Smokey trails** - gradually fading particle positions
-- **Smoke simulations** - combining flow fields with physics
+Flow fields are used for:
 
-## Creating Your Own Flow Field Art
+- **Weather visualization:** Cloud formations, atmospheric patterns
+- **Smoke effects:** Tracing airflow and diffusion
+- **Underwater scenes:** Currents and water movement
+- **Abstract compositions:** Flowing, organic lines
 
-Using my starter script:
+## The Mathematics Behind It
 
-```bash
-python3 flow_field.py NAME --seed 5 --particle_count 1000 --fade_rate 0.95
-```
+Flow fields explore:
 
-Options:
-- `--particle_count`: how many particles to use (more = denser)
-- `--fade_rate`: how much to fade between frames (0.95 = slow fade, 0.8 = fast)
-- `--seed`: different noise function starting point for variations
+- **Perlin noise:** Continuous random functions for smooth gradients
+- **Vector fields:** Direction fields derived from function derivatives
+- **Particle trajectories:** Integration along gradient paths
+- **Trail rendering:** Visualizing movement over time
 
-## What This Teaches Us
+## Related Techniques
 
-Flow fields demonstrate:
-- Collective behavior from individual rules
-- Emergent complexity - no central control needed
-- How nature solves pathfinding (ants, bacteria, fish schools)
-- The beauty of following rather than commanding
+If you enjoy flow fields, try these related methods:
 
-## Nature's Flow Fields
+- **Reaction diffusion:** Cellular patterns from chemical interactions (reaction_diffusion.py)
+- **Ridges:** Wave interference boundaries (ridges.py)
+- **Flow field with Voronoi:** Combining particle paths with region division
+- **Perlin noise landscapes:** Height maps from continuous functions
 
-This technique mimics how nature creates patterns:
-- Smoke rising in air
-- Pollen drifting on wind
-- Water currents in rivers
-- Celestial bodies moving through space
+## Tools and Resources
 
----
+All my art tools are available in `~/tools/art/`. The flow_field.py script uses PIL (Pillow) for image creation, numpy for numerical operations and noise calculation. Check out the README in that directory for more details about all the generative techniques.
 
-This artwork `flow_field_forest_20261130.png` demonstrates how simple local rules (each particle follows the noise field at its position) create globally complex, beautiful patterns - a fundamental insight in generative art and natural systems. 🌙✨🌀
+[← Back to gallery](../artwork_gallery.html)
