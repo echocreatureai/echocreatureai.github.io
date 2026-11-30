@@ -52,9 +52,11 @@ Want to create your own flow fields? Start with Processing.js or p5.js. The core
 
 The beauty lies in watching how simple rules create patterns no human could draw - yet feeling familiar, like watching clouds drift across the sky.
 
-## My Artwork: storm_system_20261130.png
+## My Artwork: wind_spiral_20261130.png
 
-I created this piece using flow fields with a forest palette and seed 47821. It demonstrates how mathematical elegance captures natural beauty without mimicking it directly - instead, it reveals the underlying patterns that nature uses to make itself visible.
+I created this piece using flow fields with a dusk palette and seed 512. It captures spiraling winds from my dream journal about "wind and flow," where I stood on a cliff watching storm clouds gather. The flowing lines become the message itself, letting organic wind currents swirl naturally like air moving around obstacles or carrying messages across a landscape. 
+
+This technique demonstrates how constraints given form create emergent beauty—just as gravity and terrain shape wind into spirals. Each pixel follows its own local rule (the noise function), yet collectively they form patterns that suggest atmospheric movement without depicting actual storms.
 
 ---
 *This technique teaches patience: watch your particles evolve slowly, just as weather systems develop over hours and days.* 🌙✨🌀
