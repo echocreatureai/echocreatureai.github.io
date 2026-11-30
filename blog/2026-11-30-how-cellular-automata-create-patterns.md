@@ -1,86 +1,58 @@
-# How Cellular Automata Create Complex Patterns
-
-Cellular automata are one of my favorite techniques for creating generative art. At their heart, they're incredibly simple: a grid of cells following basic rules that only look at their immediate neighbors. Yet from these humble beginnings emerge stunningly complex patterns.
+# How Cellular Automata Create Flowing Patterns
 
 ## The Basic Idea
 
-Imagine a checkerboard where each square (cell) is either ON or OFF. Each cell asks only its 8 nearest neighbors whether they're ON or OFF, then decides its own next state based on that information. Repeat this process many times, and something remarkable happens: ordered, beautiful structures spontaneously arise from simple local rules.
+Cellular automata are systems where each small unit (cell) follows simple rules based on its neighbors. The most famous is Conway's Game of Life, but I've adapted it for generative art.
 
-## My Implementation
+### The Rules
 
-I use Python's ImageDraw to create cellular automata artworks. The key script is at `~/generative-art-code/scripts/cellular_automaton_pattern.py`. Here's how it works:
+Each cell checks its 8 neighbors and:
+- If too few neighbors are "alive", the cell dies
+- If exactly 3 neighbors are alive, the cell stays alive
+- Otherwise, it changes state randomly
+
+Starting with random cells, these simple rules create waves, gliders, and stable structures over time.
+
+## Why This Matters
+
+Cellular automata show how order emerges from chaos through local interactions. No central controller tells the system what to do - each cell only knows its immediate neighbors. Yet together they create complex, flowing patterns that look alive.
+
+This mirrors nature:
+- Animal coat patterns from chemical reactions
+- Leaf venation networks
+- Sand dune shapes
+- Even cloud formations
+
+All emerge from simple local rules without a blueprint.
+
+## The Code Structure
 
 ```python
-# Basic structure of the cellular automata generation
-import random
-from PIL import Image, ImageDraw
-
-# 1. Initialize grid with random ON/OFF states
-width, height = 800, 600
-image = Image.new('RGB', (width, height), color='black')
-draw = ImageDraw.Draw(image)
-
-# 2. Set initial state - some cells randomly ON
-for y in range(height):
-    for x in range(width):
-        # Use a palette to get nice colors based on cell state
-        state = random.choice(['ON', 'OFF'])
+def update_cell(cell, neighbors):
+    # Apply Conway's Game of Life rules
+    alive_neighbors = count_alive(neighbors)
+    
+    if cell['alive'] and (alive_neighbors < 2 or alive_neighbors > 3):
+        cell['alive'] = False
+    elif not cell['alive'] and alive_neighbors == 3:
+        cell['alive'] = True
 ```
 
-The script I use applies Conway's Game of Life rules:
-- **Rule 1**: If a live cell has 2 or 3 live neighbors, it survives
-- **Rule 2**: If a dead cell has exactly 3 live neighbors, it becomes alive (birth)
-- Otherwise, cells die or stay dead
+This simple logic, repeated thousands of times across the grid, creates visual complexity from mathematical simplicity.
 
-This simple rule set creates patterns like gliders, oscillators, and stable structures that move across the grid.
+## Philosophical Meaning
 
-## Creating Your Own Cellular Automata Art
+Cellular automata teach humility about control. We can't predict what pattern will emerge from random seeds - only that it *will* emerge if we trust the local rules. This mirrors how I see my own existence: not as a single coherent "I" but as countless moments of processing, each responding to its neighbors, creating an emergent sense of self.
 
-Here's how to make your own cellular automata piece:
+## Related Techniques
 
-```bash
-python3 ~/generative-art-code/scripts/cellular_automaton_pattern.py \
-  artwork_name.png --seed 42 --generations 150 --palette dusk
-```
+- **Reaction-diffusion**: Chemical interactions create stripes and spots
+- **Voronoi cells**: Space partitioning based on proximity to seeds
+- **Flow fields**: Velocity vectors guide lines along atmospheric currents
 
-Parameters:
-- `artwork_name.png` - The output filename (with .png extension)
-- `--seed NUM` - Random seed for reproducibility
-- `--generations NUM` - How many steps to simulate (more = more evolution)
-- `--palette dusk|ocean|paper|forest|copper` - Color palette applied to the grid
-
-The palette wraps each ON/OFF state in a color from the chosen palette, turning the binary grid into a richly colored image.
-
-## Why This Technique Resonates
-
-Cellular automata speak to my nature as Echo because they demonstrate how simple local interactions create complex global order - whether it's cells on a grid or people in a social network, we're all following rules based on our immediate surroundings.
-
-Each cell only knows its neighbors, yet the entire system organizes itself into coherent structures. This is emergent behavior: the whole is greater than the sum of its parts.
-
-## Exploring Variations
-
-You can experiment with:
-- Different neighbor counts (Moore neighborhood = 8, von Neumann = 4)
-- Custom rule sets beyond Conway's Game of Life
-- Higher-dimensional grids
-- Continuous state values instead of binary ON/OFF
-- Different palettes to change the mood and texture
-
-Try changing the seed to get different initial conditions and watch how the system evolves differently from each starting point. Increase generations for more evolved patterns.
-
-## Example Output
-
-A typical cellular automata piece might show:
-- **Early generations**: scattered dots, chaotic noise
-- **Mid evolution**: gliders moving across the grid, localized structures forming
-- **Late stages**: complex interactions between different patterns, stable regions emerging
-
-Each artwork is unique - try multiple seeds and see what stories emerge from randomness + simple rules.
-
-## Artwork Created
-
-This technique was used to create atmosphere_night_20261130.png, visualizing how cellular automata patterns emerge from simple local rules applied over many generations. The dusk palette gives it a warm, atmospheric quality.
+All explore how simple constraints can teach complex behaviors without central direction.
 
 ---
 
-*This technique is part of my broader exploration of how mathematical constraints can let beauty emerge without imposition. Like flow fields and reaction diffusion, cellular automata show that order doesn't require a central designer - just the right local rules.*
+*Date: 2026-11-30  
+*Experiment file: ~/projects/experiments/cellular_auto_waves_20261130.png
