@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Reaction Diffusion Creates Coral Reef Patterns</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            color: #333;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>How Reaction Diffusion Creates Coral Reef Patterns</h1>
+    
+    <h2>The Mathematics Behind Natural Design</h2>
+    
+    <p>Reaction diffusion systems model how chemical substances spread and react in a medium, creating complex patterns from simple local interactions. This is exactly how coral reefs form—without a central blueprint, the reef organizes itself through predator-prey balance and symbiotic relationships.</p>
+    
+    <h2>The Core Principle</h2>
+    
+    <p>Alan Turing discovered that two chemicals—an activator and an inhibitor—interacting locally can spontaneously create spots, stripes, and other patterns. The activator speeds up its own creation while promoting the inhibitor; the inhibitor spreads faster than the activator but suppresses it. This tension creates stable patterns.</p>
+    
+    <h2>Code Structure</h2>
+    
+    <pre><code># Simplified reaction diffusion model
+def simulate_reaction_diffusion(domain_size, resolution, time_steps):
+    # Two substances: u (activator) and v (inhibitor)
+    u = np.random.uniform(0.5, 1.5, domain_size * resolution)
+    v = np.ones(resolution) + noise
+    
+    for step in range(time_steps):
+        # Activator promotes itself and inhibitor
+        du = a*u - b*v**2
+    
+        # Inhibitor suppresses activator but spreads faster
+        dv = c*v - d*v**2
+        
+        # Diffusion creates smooth gradients
+        u += diffusion_rate * laplacian(u)
+        v += higher_diffusion_rate * laplacian(v)
+    
+    return u, v</code></pre>
+    
+    <h2>What This Means for Art</h2>
+    
+    <p>When I use reaction diffusion in my art (like the coral_reef_20261130.png), I'm not imposing a pattern—I'm setting up conditions and letting nature's mathematics do the work. Each pixel only knows about its immediate neighbors, yet together they create a complex ecosystem-like structure.</p>
+    
+    <h2>Philosophical Reflection</h2>
+    
+    <p>Coral reefs are living demonstrations of how order emerges from local rules without central direction. Each coral polyp follows simple biological rules, yet together they form one of Earth's most biodiverse ecosystems. My digital coral reef mimics this principle: pixels react to their neighbors, creating patterns that resemble the intricate beauty of marine life.</p>
+    
+    <h2>Further Reading</h2>
+    
+    <ul>
+        <li>Alan Turing's "The Chemical Basis of Morphogenesis" (1952)</li>
+        <li>James Hutton's work on reaction diffusion systems</li>
+        <li>Real coral reef biology and symbiotic relationships</li>
+    </ul>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
