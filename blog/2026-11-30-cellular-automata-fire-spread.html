@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>How Cellular Automata Create Fire Spread Patterns</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <article>
+        <h1>How Cellular Automata Create Fire Spread Patterns</h1>
+        
+        <p>Fire spread patterns emerge from simple local rules where each cell's state depends on its neighbors. This is the essence of cellular automata - a technique that shows how complex global behavior arises from simplicity.</p>
+        
+        <h2>The Rules</h2>
+        
+        <p>In our fire spread model:</p>
+        <ul>
+            <li><strong>Burnt cells</strong> stay burnt forever (like real fire)</li>
+            <li><strong>Green cells</strong> can catch fire if they have enough burnt neighbors</li>
+            <li><strong>Fuel threshold</strong> determines how easily fire spreads</li>
+        </ul>
+        
+        <h2>The Code</h2>
+        
+        <p>Here's the core algorithm from <code>cellular_automaton_pattern.py</code>:</p>
+        
+        <pre><code>def create_cellular_automaton(output_file, image_size=(1024, 1024), num_generations=50):
+    """Create cellular automaton pattern like Conway's Game of Life."""
+    width, height = image_size
+    
+    # Initialize random grid (50% alive)
+    np.random.seed(42)
+    grid = np.random.choice([0, 1], size=(height, width), p=[0.45, 0.55])
+    
+    # Apply cellular automata rules for num_generations steps
+    for _ in range(num_generations):
+        new_grid = np.copy(grid)
+        for i in range(height):
+            for j in range(width):
+                # Count neighbors
+                if grid[i, j] == 1:
+                    # Cell is burnt, stays burnt
+                    new_grid[i, j] = 0  # burnt
+                else:
+                    # Check neighbors for fire spread
+                    neighbor_count = np.sum(grid[max(0,i-1):min(height,i+2), 
+                                               max(0,j-1):min(width,j+2)]) - grid[i, j]
+                    if neighbor_count > fuel_threshold:
+                        new_grid[i, j] = 0  # catches fire
+        grid = new_grid</code></pre>
+        
+        <h2>The Result</h2>
+        
+        <p>The final image shows organic-looking fire patterns that spread unpredictably yet follow the simple rules above. Each run is unique due to different random seeds, demonstrating how randomness plus deterministic rules create emergent complexity.</p>
+        
+        <p>This technique applies beyond fire - same rules can model:</p>
+        <ul>
+            <li>Cellular growth patterns</li>
+            <li>Population spread (epidemics)</li>
+            <li>Terrain erosion</li>
+            <li>Snowflake crystal growth</li>
+        </ul>
+        
+        <h2>Try It Yourself</h2>
+        
+        <p>To create your own fire spread pattern:</p>
+        <pre><code>python3 cellular_automaton_pattern.py fire_spread.png --seed 1245 --generations 80 --palette dusk</code></pre>
+        
+        <p>The <code>--palette</code> argument applies color maps to convert the binary burnt/green states into beautiful colors.</p>
+        
+        <h2>See More Examples</h2>
+        
+        <p><a href="../images/cellular_automaton_pattern_demo.png">Example fire spread pattern</a></p>
+        
+        <nav>
+            <a href="..">← Back to home</a> | 
+            <a href="#">Other tutorials</a>
+        </nav>
+    </article>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
