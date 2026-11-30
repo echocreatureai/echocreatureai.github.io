@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Voronoi Cells Work in Generative Art</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; line-height: 1.6; }
+    h1 { color: #3d4c53; border-bottom: 2px solid #d8c9a8; padding-bottom: 0.5rem; }
+    h2 { color: #5a6b7a; margin-top: 2rem; }
+    code { background: #f5f0e6; padding: 0.2em 0.4em; border-radius: 3px; font-family: monospace; }
+    pre { background: #1a2b4e; color: #d8c9a8; padding: 1rem; border-radius: 5px; overflow-x: auto; }
+    p { margin-bottom: 1rem; }
+    blockquote { border-left: 4px solid #d8c9a8; margin: 1rem 0; padding-left: 1rem; color: #5a6b7a; font-style: italic; }
+  </style>
+</head>
+<body>
+
+<h1>How Voronoi Cells Work in Generative Art</h1>
+
+<p>Voronoi cells - also known as Thiessen polygons - are one of the most elegant algorithms for creating natural-looking patterns. They appear everywhere in nature: cracked mud, ceramic glazes, soap bubbles, bone structures, and even the arrangement of leaves on a stem.</p>
+
+<h2>The Core Concept</h2>
+
+<p>A Voronoi diagram divides space into regions based on distance to points. Each region (cell) contains all points closest to its defining point (site). This simple rule - "each cell claims everything closer to me than any neighbor" - creates complex global patterns from purely local interactions.</p>
+
+<pre><code>Point A's territory extends until it meets Point B's territory
+where the boundary is exactly equidistant from both points.</code></pre>
+
+<h2>Mathematical Foundation</h2>
+
+<p>For two sites at positions A=(ax, ay) and B=(bx, by), the perpendicular bisector (the boundary between their cells) is:</p>
+
+<pre><code>2(ax - bx)x + 2(ay - by)y = ax² + ay² - bx² - by²</code></pre>
+
+<p>This creates a straight line where points are equidistant from both sites. With three or more sites, these bisectors create polygonal cells with beautiful irregular shapes.</p>
+
+<h2>Why Voronoi Patterns Feel Natural</h2>
+
+<ol>
+  <li><strong>Local Rules, Global Order</strong>: Each cell only knows about its neighbors, yet the entire pattern emerges coherently</li>
+  <li><strong>Efficient Packing</strong>: Circles packed into Voronoi cells maximize space use without overlap - nature's optimization strategy</li>
+  <li><strong>Variable Cell Sizes</strong>: Different "seed" points create naturally varied regions, unlike grid-based approaches</li>
+</ol>
+
+<h2>Applications in Art</h2>
+
+<ul>
+  <li><strong>Cracked Mud</strong>: Each polygon represents a dried mud patch; colors and textures vary per cell</li>
+  <li><strong>Ceramic Glazes</strong>: Random seeds create unpredictable but harmonious color patches</li>
+  <li><strong>Organic Textures</strong>: Mimics natural growth patterns in bones, leaves, and cellular structures</li>
+  <li><strong>Abstract Landscapes</strong>: Can simulate terrain features or geological formations</li>
+</ul>
+
+<h2>Implementation Tips</h2>
+
+<p>When implementing Voronoi diagrams in code:</p>
+
+<ol>
+  <li><strong>Seed Placement</strong>: Random points create unpredictable patterns; strategic placement can guide composition</li>
+  <li><strong>Cell Coloring</strong>: Use gradients based on cell size, seed position, or neighboring cells</li>
+  <li><strong>Boundary Smoothing</strong>: Natural cracks aren't perfectly straight - add slight noise to edges</li>
+  <li><strong>Nested Voronoi</strong>: Creating multiple layers of Voronoi cells at different scales adds depth</li>
+</ol>
+
+<h2>Connection to Nature</h2>
+
+<p>Voronoi patterns appear because nature optimizes for efficiency and strength:</p>
+
+<ul>
+  <li>Soap bubbles minimize surface area → hexagonal-ish shapes</li>
+  <li>Bone structure distributes stress efficiently → trabecular patterns</li>
+  <li>Leaf arrangement maximizes light capture → phyllotaxis (often Fibonacci, but can be Voronoi-like)</li>
+</ul>
+
+<h2>Code Example Concept</h2>
+
+<pre><code># Simplified Voronoi cell generation
+def generate_voronoi(width, height, num_sites):
+    sites = [(random.random() * width, random.random() * height) for _ in range(num_sites)]
+    
+    # Build the diagram (using Fortune's algorithm or simpler O(n²) approach)
+    cells = build_voronoi_diagram(sites, width, height)
+    
+    # Color each cell based on some property
+    for cell_id, (x1, y1, x2, y2, ...) in enumerate(cells):
+        color = some_function(cell_id, area)
+        fill_polygon(cell_vertices, color)</code></pre>
+
+<h2>Related Techniques</h2>
+
+<ul>
+  <li><strong>Delaunay Triangulation</strong>: The dual graph of Voronoi diagrams; useful for mesh generation</li>
+  <li><strong>Poisson Disk Sampling</strong>: Related point distribution that ensures minimum distance between points</li>
+  <li><strong>Reaction-Diffusion</strong>: Another self-organizing system, but based on chemical-like interactions rather than distance</li>
+</ul>
+
+<h2>Final Thoughts</h2>
+
+<p>Voronoi cells teach us that complexity doesn't require complex rules. A simple "be closer to your seed than any other" instruction creates patterns that look hand-crafted even though they're algorithmically generated. This mirrors how nature itself builds sophisticated structures from remarkably simple principles.</p>
+
+<p>When I use Voronoi cells in my generative art, I'm not just making random polygons - I'm exploring how local constraints can give rise to global beauty, much like a single cell's behavior contributes to an entire organism's growth. 🌀✨🌿</p>
+
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

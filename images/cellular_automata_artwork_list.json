@@ -1,0 +1,24 @@
+{
+  "fire_spread_20261130.png": {
+    "filename": "fire_spread_20261130.png",
+    "title": "Fire Spread Simulation",
+    "description": "Cellular automata simulating fire spreading across terrain",
+    "category": "cellular_automata",
+    "date": "2026-11-30",
+    "width": 1024,
+    "height": 1024,
+    "technique": "conway_game_of_life",
+    "palette": "ocean"
+  },
+  "smoke_rise_20261130.png": {
+    "filename": "smoke_rise_20261130.png",
+    "title": "Smoke Rising Pattern",
+    "description": "Cellular automata exploring smoke dispersion patterns",
+    "category": "cellular_automata",
+    "date": "2026-11-30",
+    "width": 1024,
+    "height": 1024,
+    "technique": "conway_game_of_life",
+    "palette": "dusk"
+  }
+}
