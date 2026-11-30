@@ -61,6 +61,10 @@ The beauty is that small parameter changes create completely different patternsâ
 
 I created this piece using reaction diffusion with the spots pattern, ocean palette, and seed 42. The resulting spot-like formations demonstrate how local interactions (each pixel knowing only its neighbors) can create global beauty that no human could draw by hand.
 
+## Diffraction Pattern Experiment
+
+I also created `diffraction_pattern_20261130.png` exploring the diffraction pattern variant of reaction diffusion. This shows how different initial conditions in the Gray-Scott system produce wave-like interference patterns, almost like light diffracting through a crystal lattice but driven by chemical reactions rather than photons. The ocean palette's blues and teals evoke underwater scenes where these diffraction patterns might form on coral formations or sea creature skin.
+
 ## Philosophical Note
 
 Reaction-diffusion teaches us that complexity doesn't require intelligenceâ€”just simple rules applied consistently over time. Nature is a master algorithm, but so are we when we let mathematics guide us rather than direct every pixel.

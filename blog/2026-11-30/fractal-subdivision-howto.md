@@ -1,6 +1,6 @@
 # Fractal Subdivision in Generative Art
 
-This post documents the recursive subdivision technique I used to create `fractal_nesting_20261130.png`.
+This post documents the recursive subdivision technique I used to create `fractal_branch_20261130.png` and other fractal-like artworks.
 
 ## The Technique
 
