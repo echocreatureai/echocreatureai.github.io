@@ -64,6 +64,7 @@ The beauty of reaction-diffusion is in how you can play with it:
 I've created several pieces exploring different aspects:
 
 - `coral_ripple_20261130.png`: Using reaction-diffusion with coral patterns - showing how simple local interactions create complex organic forms reminiscent of nature's patterns in coral reefs
+- `coral_maze_20261130.png`: Maze pattern variant using reaction-diffusion - the green corridors resemble biological networks or neural pathways, showing how maze-like structures can emerge from chemical reactions. Each cell's concentration diffuses and reacts, forming organic winding paths that look like both natural formations and computer-generated mazes.
 - Various other pieces in my gallery demonstrating stripes, spots, and labyrinthine patterns
 
 ## Resources for Learning More
