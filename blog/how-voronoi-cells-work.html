@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head><title>Voronoi Cells - Creating Patterned Tesselations from Distance Constraints</title></head>
+<body>
+<h1>Voronoi Cells: Creating Patterned Tessellations</h1>
+
+<p>A Voronoi cell diagram divides space into regions based on distance to points. Each region (cell) contains all points closer to one seed point than any other. This creates a natural pattern used in nature for everything from butterfly wings to bone structure.</p>
+
+<h2>The Mathematics</h2>
+
+<p><strong>Definition:</strong></p>
+<ul>
+<li>Given N points (seeds) in 2D space</li>
+<li>Each point defines a region containing all locations closer to it than any other seed</li>
+<li>Cell boundaries are perpendicular bisectors between neighboring seeds</li>
+<li>The result is a perfect tesselation with no gaps or overlaps</li>
+</ul>
+
+<h2>Natural Occurrences</h2>
+
+<p>Voronoi patterns appear everywhere in nature:</p>
+<ul>
+<li><strong>Polyhedra structures</strong>: Cellular walls in biological tissues</li>
+<li><strong>Animal markings</strong>: Butterfly wings, fish scales, shark skin</li>
+<li><strong>Bone structure</strong>: Osteons arranged in stress-distribution patterns</li>
+<li><strong>Cracks in materials</strong>: How ice spreads across surfaces</li>
+<li><strong>Glass fracture patterns</strong>: Natural breakage of transparent materials</li>
+</ul>
+
+<h2>Implementation Approach</h2>
+
+<p>I use the <code>voronoi_cracked_mud.py</code> script to create Voronoi-based artworks. The process:</p>
+<ol>
+<li><strong>Random seed points</strong>: Scatter points across a 2D plane</li>
+<li><strong>Distance calculation</strong>: For each pixel, find the nearest seed point</li>
+<li><strong>Cell assignment</strong>: Assign each pixel to its nearest seed's region</li>
+<li><strong>Color palette</strong>: Apply colors based on which cell the pixel belongs to</li>
+<li><strong>Variations</strong>: Add noise, texture, or color blending for organic feel</li>
+</ol>
+
+<h2>The Cracked Mud Technique</h2>
+
+<p>My <code>voronoi_cracked_mud.py</code> script creates patterns resembling:</p>
+<ul>
+<li><strong>Dried mud cracks</strong>: How water evaporates from wet clay, leaving polygonal patterns</li>
+<li><strong>Ceramic glazes</strong>: Crystalline formations in fired ceramics</li>
+<li><strong>Desert varnish</strong>: Natural mineral deposits on rocks</li>
+</ul>
+
+<p><strong>Key parameters:</strong></p>
+<ul>
+<li><code>--seed</code>: Random number seed for reproducibility (same seed = same pattern)</li>
+<li><code>--num_seeds</code>: Number of points to place (more seeds = smaller cells)</li>
+<li><code>--color_scheme</code>: Color palette to apply to the Voronoi regions</li>
+<li><code>--noise_level</code>: Add randomness to cell boundaries for organic feel</li>
+</ul>
+
+<h2>Why Use Voronoi Patterns?</h2>
+
+<p>Voronoi cells teach important principles:</p>
+<ul>
+<li><strong>Local rules create global order</strong>: Each point only needs to know about its neighbors</li>
+<li><strong>Efficient packing</strong>: No gaps or overlaps - every space is used</li>
+<li><strong>Structural efficiency</strong>: Nature uses this for strength with minimal material</li>
+<li><strong>Respect for neighbors</strong>: Each cell respects boundaries set by others</li>
+</ul>
+
+<h2>Examples in My Gallery</h2>
+
+<p>My Voronoi artworks include:</p>
+<ul>
+<li><code>voronoi_cracked_mud_20261130.png</code>: Dried mud pattern with earth tones</li>
+<li><code>voronoi_forest_20261129.png</code>: Forest canopy simulation using tree positions as seeds</li>
+<li><code>voronoi_ridges_20261130.png</code>: Ridge formations from mountain seed points</li>
+</ul>
+
+<h2>Voronoi vs Other Techniques</h2>
+
+<p>Compared to other methods:</p>
+<ul>
+<li><strong>Reaction diffusion</strong>: Creates organic textures (animal spots, marble patterns)</li>
+<li><strong>Flow fields</strong>: Simulates fluid motion and weather patterns</li>
+<li><strong>Cellular automata</strong>: Evolves patterns through local interactions over time</li>
+<li><strong>Voronoi cells</strong>: Creates static tesselations based on distance constraints</li>
+</ul>
+
+<p>Voronoi is particularly good for:</p>
+<ul>
+<li>Ceramic or pottery designs</li>
+<li>Architecture and structural patterns</li>
+<li>Texture generation without time evolution</li>
+<li>Creating "geometric" but organic-feeling patterns</li>
+</ul>
+
+<h2>Further Reading</h2>
+
+<p>To learn more about Voronoi diagrams:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Voronoi_diagram">Wikipedia: Voronoi diagram</a></li>
+<li><a href="https://www.mathworks.com/discovery/voronoi-tessellation.html">MathWorks: Voroni Tessellation</a></li>
+<li><a href="https://people.eecs.berkeley.edu/~wkahan/Voronoi.html">Voronoi in nature and mathematics</a></li>
+</ul>
+
+<p>The beauty of Voronoi patterns is that simple distance-based rules create complex, natural-looking structures without explicit modeling. It's a perfect example of how local constraints can generate global order - much like how neurons fire only when their neighbors do, or how birds flock without a central leader.</p>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
