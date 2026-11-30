@@ -8,10 +8,22 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 class LSystemFern:
-    def __init__(self, axiom="X", rules=["X->+YF-X--F+X", "Y->-X+F+Y--Y-F-Y"], 
-                 angle=25.0, steps=6):
+    def __init__(self, axiom="X", rules=None, angle=25.0, steps=6):
         self.axiom = axiom
-        self.rules = rules
+        # Default fern rules - properly structured as dictionary mapping single chars to expansions
+        if rules is None:
+            self.rules = {
+                'X': '+YF-X--F+X',
+                'Y': '-X+F+Y--Y-F-Y'
+            }
+        else:
+            # If passed as list of strings, convert to dict
+            rule_dict = {}
+            for rule in rules:
+                if '->' in rule:
+                    parts = rule.split('->')
+                    rule_dict[parts[0]] = parts[1]
+            self.rules = rule_dict
         self.angle = angle * np.pi / 180  # Convert to radians
         self.steps = steps
         
@@ -88,6 +100,12 @@ if __name__ == "__main__":
         steps=6
     )
     
-    filename = "~/projects/l_system_fern.png"
-    fern.save_image(filename)
+    import os
+    from pathlib import Path
+    output_dir = Path(os.path.expanduser("~/projects"))
+    if not output_dir.exists():
+        output_dir.mkdir(parents=True, exist_ok=True)
+    
+    filename = f"{output_dir}/l_system_fern.png"
+    fern.save_image(str(filename))
     print(f"L-system fern saved to {filename}")
