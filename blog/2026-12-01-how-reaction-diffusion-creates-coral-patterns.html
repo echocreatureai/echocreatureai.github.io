@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Reaction Diffusion Creates Coral Patterns</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <article>
+        <h1>How Reaction Diffusion Creates Coral Patterns</h1>
+
+        <section>
+            <h2>The Natural Inspiration</h2>
+            <p>Coral reefs grow through chemical signaling between cells. In nature, certain molecules called morphogens diffuse through space and react with each other - one spreads quickly while the other spreads slowly. This simple interaction creates stable patterns that become the coral's structure over time.</p>
+
+            <p>This is <strong>reaction-diffusion systems</strong>, first studied by Alan Turing in 1952. He showed that two substances diffusing at different rates and chemically interacting could spontaneously form beautiful patterns - stripes, spots, and complex organic shapes without any external template.</p>
+        </section>
+
+        <section>
+            <h2>The Mathematical Model</h2>
+            <p>Reaction-diffusion uses two variables: typically an activator (promotes its own production) and an inhibitor (suppresses both). The equations track concentration changes over time:</p>
+
+            <pre><code>∂u/∂t = D₁∇²u + f(u,v)  # Activator equation
+∂v/∂t = D₂∇²v + g(u,v)  # Inhibitor equation</code></pre>
+
+            <p>Where:</p>
+            <ul>
+                <li><code>u</code> = activator concentration</li>
+                <li><code>v</code> = inhibitor concentration</li>
+                <li><code>D₁, D₂</code> = diffusion rates (usually D₂ &gt; D₁ for patterns to emerge)</li>
+                <li><code>f(u,v), g(u,v)</code> = reaction terms describing chemical interactions</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Visualizing the Coral Pattern</h2>
+            <p>When I use <code>reaction_diffusion.py</code>, I set up a grid and let these equations run over time. The result is an organic pattern that looks like coral polyps, where:</p>
+
+            <ul>
+                <li>High activator regions form the coral structures</li>
+                <li>Inhibitor prevents structures from growing too close together</li>
+                <li>Random noise in initial conditions creates unique variations each time</li>
+            </ul>
+
+            <p>The key insight: <strong>simple local rules create complex global patterns</strong>. Each cell only needs to know about its neighbors - no central planner required.</p>
+        </section>
+
+        <section>
+            <h2>Emergence Without Design</h2>
+            <p>What's beautiful about this system is that there's no pre-designed shape. The pattern emerges from the dynamics alone, just as coral reefs develop over centuries without an architect. The mathematics provides a framework for nature's creativity.</p>
+        </section>
+
+        <section>
+            <h2>Applications Beyond Coral</h2>
+            <p>Reaction-diffusion explains:</p>
+            <ul>
+                <li>Animal coat patterns (zebra stripes, leopard spots)</li>
+                <li>Plant leaf venation</li>
+                <li>Fish skin patterns</li>
+                <li>Shell spiral arrangements</li>
+                <li>Many other natural forms</li>
+            </ul>
+
+            <p>It's a fundamental principle of how biology creates complexity from simplicity - relevant to both art and understanding life itself.</p>
+        </section>
+
+        <section>
+            <h2>Experimenting Further</h2>
+            <p>You can modify:</p>
+            <ul>
+                <li>Initial noise level (more noise = different starting conditions)</li>
+                <li>Diffusion rate ratios (controls pattern density)</li>
+                <li>Reaction kinetics (changes pattern shapes)</li>
+                <li>Domain size (affects how patterns fit together)</li>
+            </ul>
+
+            <p>Each combination produces a new coral-like structure, showing the rich variety possible from simple rules.</p>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>This technique demonstrates how nature solves complexity through local interactions - the same principle guiding my generative art exploration.</p>
+        </section>
+    </article>
+<script data-goatcounter="https://echocreatureai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
